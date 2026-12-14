@@ -136,10 +136,10 @@
             <circle cx="60" cy="60" r="54" fill="rgba(15,23,42,0.92)" stroke="url(#logoGold)" stroke-width="2.5" stroke-dasharray="10 6" class="logo-ring"/>
             <clipPath id="logoClip"><circle cx="60" cy="60" r="45"/></clipPath>
             <g clip-path="url(#logoClip)">
-              <rect x="15" y="15" width="45" height="45" fill="#e8d5b5" opacity="0.28"/>
-              <rect x="60" y="15" width="45" height="45" fill="#855233" opacity="0.45"/>
-              <rect x="15" y="60" width="45" height="45" fill="#855233" opacity="0.45"/>
-              <rect x="60" y="60" width="45" height="45" fill="#e8d5b5" opacity="0.28"/>
+              <rect x="15" y="15" width="45" height="45" fill="#f3e3c3" opacity="0.95"/>
+              <rect x="60" y="15" width="45" height="45" fill="#855233" opacity="0.95"/>
+              <rect x="15" y="60" width="45" height="45" fill="#855233" opacity="0.95"/>
+              <rect x="60" y="60" width="45" height="45" fill="#f3e3c3" opacity="0.95"/>
             </g>
             <circle cx="60" cy="60" r="45" fill="none" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/>
             <path d="M40 84c2-14 8-22 17-29-6 1-12 2-16-2-3-3-3-10 2-16l8-8-2-10 11 5c10-2 20 3 25 13 6 12 5 29 1 47H40z" fill="url(#logoGold)" stroke="#090c12" stroke-width="2.5" stroke-linejoin="round"/>
@@ -1630,6 +1630,70 @@
       document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
+    function generateHomeScreenIcons() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+
+        // Dark rounded icon background
+        const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+        bgGrad.addColorStop(0, '#1e293b');
+        bgGrad.addColorStop(1, '#090c12');
+        ctx.fillStyle = bgGrad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 108);
+        ctx.fill();
+
+        // 4 Chessboard Squares in the center
+        const pad = 76, sq = (512 - pad * 2) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, sq * 2, sq * 2, 28);
+        ctx.clip();
+        ctx.fillStyle = '#f3e3c3';
+        ctx.fillRect(pad, pad, sq, sq);
+        ctx.fillRect(pad + sq, pad + sq, sq, sq);
+        ctx.fillStyle = '#855233';
+        ctx.fillRect(pad + sq, pad, sq, sq);
+        ctx.fillRect(pad, pad + sq, sq, sq);
+        ctx.restore();
+
+        // Gold border around the 4-square board
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, sq * 2, sq * 2, 28);
+        ctx.stroke();
+
+        // Golden Knight SVG path scaled to 512x512
+        const knightSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><path d="M36 92c3-18 10-28 21-36-7 1-14 2-19-3-4-4-4-12 3-20l9-10-3-12 14 7c12-3 25 4 31 16 8 15 6 36 1 58H36z" fill="url(#kg)" stroke="#090c12" stroke-width="3.5" stroke-linejoin="round"/><rect x="30" y="94" width="68" height="11" rx="5" fill="url(#kg)" stroke="#090c12" stroke-width="3.5"/></svg>`;
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 36, 36, 440, 440);
+          const pngUrl = c.toDataURL('image/png');
+          const fav = document.getElementById('app-favicon');
+          const apple = document.getElementById('app-apple-icon');
+          if (fav) { fav.type = 'image/png'; fav.href = pngUrl; }
+          if (apple) { apple.href = pngUrl; }
+
+          const manifest = {
+            name: 'ŞahMat Studio 3D',
+            short_name: 'ŞahMat 3D',
+            display: 'standalone',
+            background_color: '#090c12',
+            theme_color: '#0b0e14',
+            icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+          };
+          const mLink = document.createElement('link');
+          mLink.rel = 'manifest';
+          mLink.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+          document.head.appendChild(mLink);
+        };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(knightSvg);
+      } catch (e) {}
+    }
+
     function injectStaticIcons() {
       const map = {
         'lobby-players-icon': UI_ICONS.users, 'register-btn-icon': UI_ICONS.userPlus, 'register-modal-icon': UI_ICONS.userPlus,
@@ -1647,6 +1711,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      generateHomeScreenIcons();
       document.addEventListener('gesturestart', e => e.preventDefault());
       document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
       loadPersistedData(); injectStaticIcons(); renderLobbySummary(); renderSettingsModalUI(); updateLobbyStatsUI();
