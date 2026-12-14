@@ -29,6 +29,7 @@
       margin: 0;
       padding: 0;
       height: 100%;
+      height: 100dvh;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at 50% 0%, #1d2536 0%, #090c12 72%);
       color: #f1f5f9;
@@ -43,6 +44,7 @@
       -webkit-user-select: text;
     }
 
+    .dvh-screen { height: 100vh; height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
     .font-display {
       font-family: 'Cinzel', Georgia, serif;
     }
@@ -123,7 +125,7 @@
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
 
   <!-- ==================== TIGHT SINGLE-SCREEN LOBBY ==================== -->
-  <div id="lobby-screen" class="h-screen w-screen overflow-hidden flex items-center justify-center p-2.5 sm:p-4">
+  <div id="lobby-screen" class="dvh-screen w-screen overflow-hidden flex items-center justify-center p-2.5 sm:p-4">
     <div class="w-full max-w-2xl flex flex-col gap-2.5 sm:gap-3.5 max-h-full">
 
       <!-- Compact Animated Logo + Title -->
@@ -249,7 +251,7 @@
   </div>
 
   <!-- ==================== FULLSCREEN GAME SCREEN (PC / TABLET / PHONE) ==================== -->
-  <div id="game-screen" class="hidden h-screen w-screen overflow-hidden flex flex-col bg-[#090c12]">
+  <div id="game-screen" class="hidden dvh-screen w-screen overflow-hidden flex flex-col bg-[#090c12]">
 
     <!-- Top Navigation Bar -->
     <header class="shrink-0 flex items-center justify-between gap-1.5 px-2.5 sm:px-5 py-2 bg-slate-950/85 border-b border-white/10">
@@ -684,18 +686,21 @@
       { name: 'Safir Beyaz', color: '#e2e8f0' },
       { name: 'Abanoz', color: '#1e293b' },
       { name: 'Altın', color: '#eab308' },
+      { name: 'Pembe', color: '#ec4899' },
+      { name: 'Açık Pembe', color: '#f9a8d4' },
+      { name: 'Gök Mavisi', color: '#38bdf8' },
       { name: 'Gece Mavisi', color: '#1d4ed8' },
       { name: 'Turkuaz', color: '#06b6d4' },
       { name: 'Zümrüt', color: '#10b981' },
-      { name: 'Orman', color: '#065f46' },
       { name: 'Yakut', color: '#be123c' },
-      { name: 'Mercan', color: '#fb7185' },
       { name: 'Ametist', color: '#7c3aed' },
       { name: 'Bakır', color: '#b45309' }
     ];
 
     const BOARD_THEMES = {
       walnut: { name: 'Klasik Ceviz', light: '#e8d5b5', dark: '#855233', frame: '#3b2416' },
+      pink: { name: 'Pembe Kuvars', light: '#fce7f3', dark: '#be185d', frame: '#500724' },
+      blue: { name: 'Safir Mavi', light: '#dbeafe', dark: '#1d4ed8', frame: '#0f172a' },
       emerald: { name: 'Zümrüt Mermer', light: '#e6efe9', dark: '#26614b', frame: '#16382c' },
       obsidian: { name: 'Gece Obsidyeni', light: '#64748b', dark: '#1e293b', frame: '#0f172a' },
       royal: { name: 'Kraliyet Arduvaz', light: '#dcd6f7', dark: '#4b4875', frame: '#292745' }
@@ -947,10 +952,16 @@
       return mesh;
     }
 
-    function build3DPieceMesh(type, colorHex) {
+    function build3DPieceMesh(type, colorHex, isTopDown = false) {
       const group = new THREE.Group();
       const lum = getLuminance(colorHex);
-      const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(colorHex), roughness: lum > 0.65 ? 0.28 : 0.34, metalness: 0.14 });
+      const mat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(colorHex),
+        roughness: isTopDown ? 0.78 : (lum > 0.65 ? 0.28 : 0.34),
+        metalness: isTopDown ? 0.04 : 0.14
+      });
+      const outlineHex = lum > 0.45 ? adjustColor(colorHex, -140) : adjustColor(colorHex, 130);
+      const outlineMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(outlineHex) });
       const lathe = (pts) => {
         const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 32), mat);
         m.castShadow = true; m.receiveShadow = true; return m;
@@ -997,6 +1008,21 @@
         const hm = new THREE.Mesh(eg, mat); hm.rotation.y = Math.PI / 2; hm.castShadow = true; hm.receiveShadow = true;
         group.add(hm);
       }
+      if (isTopDown) {
+        // Crisp sharp contour rings so every piece pops against any square without glare
+        const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.032, 8, 36), outlineMat);
+        baseRing.rotation.x = Math.PI / 2;
+        baseRing.position.y = 0.09;
+        group.add(baseRing);
+
+        const collarY = type === 'k' ? 1.29 : type === 'q' ? 1.18 : type === 'b' ? 1.04 : type === 'r' ? 0.93 : type === 'n' ? 0.88 : 0.85;
+        const collarR = type === 'k' ? 0.22 : type === 'q' ? 0.25 : type === 'b' ? 0.18 : type === 'r' ? 0.25 : type === 'n' ? 0.17 : 0.16;
+        const topRing = new THREE.Mesh(new THREE.TorusGeometry(collarR, 0.024, 8, 32), outlineMat);
+        topRing.rotation.x = Math.PI / 2;
+        topRing.position.y = collarY;
+        group.add(topRing);
+        group.scale.set(1.12, 1.12, 1.12);
+      }
       return group;
     }
 
@@ -1015,8 +1041,10 @@
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      scene.add(new THREE.HemisphereLight(0xfff8eb, 0x1a2234, 0.75));
+      window._hemiLight = new THREE.HemisphereLight(0xfff8eb, 0x1a2234, 0.75);
+      scene.add(window._hemiLight);
       const dirLight = new THREE.DirectionalLight(0xfff5e0, 1.15);
+      window._dirLight = dirLight;
       dirLight.position.set(6, 13, 7);
       dirLight.castShadow = true;
       dirLight.shadow.mapSize.set(2048, 2048);
@@ -1069,8 +1097,8 @@
         camState.targetRadius = 13.6 * aspectBoost;
         camState.targetTheta = game.turn === 'w' ? 0 : Math.PI;
       } else {
-        camState.targetPhi = 0.03;
-        camState.targetRadius = 14.2 * aspectBoost;
+        camState.targetPhi = 0.02;
+        camState.targetRadius = 11.5 * aspectBoost;
         camState.targetTheta = 0;
       }
       if (snap) {
@@ -1087,8 +1115,13 @@
       tileMeshes = [];
 
       const theme = BOARD_THEMES[settings.boardTheme] || BOARD_THEMES.walnut;
-      const lightMat = new THREE.MeshStandardMaterial({ map: createProceduralGrainTexture(theme.light), roughness: 0.42, metalness: 0.06 });
-      const darkMat = new THREE.MeshStandardMaterial({ map: createProceduralGrainTexture(theme.dark), roughness: 0.45, metalness: 0.06 });
+      const isTD = settings.viewMode === 'topdown';
+      const lightMat = new THREE.MeshStandardMaterial({ map: createProceduralGrainTexture(theme.light), roughness: isTD ? 0.88 : 0.42, metalness: isTD ? 0.0 : 0.06 });
+      const darkMat = new THREE.MeshStandardMaterial({ map: createProceduralGrainTexture(theme.dark), roughness: isTD ? 0.88 : 0.45, metalness: isTD ? 0.0 : 0.06 });
+      if (window._dirLight && window._hemiLight) {
+        window._dirLight.intensity = isTD ? 0.65 : 1.15;
+        window._hemiLight.intensity = isTD ? 0.85 : 0.75;
+      }
       const frameMat = new THREE.MeshStandardMaterial({ map: createProceduralGrainTexture(theme.frame), roughness: 0.36, metalness: 0.12 });
       const trimMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.25, metalness: 0.78 });
 
@@ -1152,7 +1185,7 @@
         for (let c = 0; c < 8; c++) {
           const p = game.board[r][c];
           if (p) {
-            const mesh = build3DPieceMesh(p.type, p.color === 'w' ? settings.p1Color : settings.p2Color);
+            const mesh = build3DPieceMesh(p.type, p.color === 'w' ? settings.p1Color : settings.p2Color, settings.viewMode === 'topdown');
             mesh.position.set(c - 3.5, 0, r - 3.5);
             if (p.color === 'b') mesh.rotation.y = Math.PI;
             mesh.userData = { r, c };
@@ -1790,6 +1823,7 @@
       document.querySelectorAll('.view-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           settings.viewMode = btn.dataset.viewMode; saveSettings(); renderSettingsModalUI(); renderLobbySummary();
+          if (boardGroup) build3DBoard();
           if (piecesGroup) renderGameScreen();
         });
       });
@@ -1854,7 +1888,9 @@
 
       document.getElementById('btn-toggle-view-ingame').addEventListener('click', () => {
         settings.viewMode = settings.viewMode === 'rotate' ? 'topdown' : 'rotate';
-        saveSettings(); renderSettingsModalUI(); renderLobbySummary(); renderGameScreen();
+        saveSettings(); renderSettingsModalUI(); renderLobbySummary();
+        if (boardGroup) build3DBoard();
+        renderGameScreen();
       });
 
       document.getElementById('btn-toggle-sound-ingame').addEventListener('click', () => {
