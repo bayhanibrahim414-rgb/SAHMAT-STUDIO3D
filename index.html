@@ -480,36 +480,31 @@
     <!-- Top Navigation Bar -->
     <header class="shrink-0 flex items-center justify-between gap-1.5 px-2.5 sm:px-5 py-2 bg-slate-950/85 border-b border-white/10">
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btn-back-lobby" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-medium text-slate-200 transition">
-          <span class="w-3.5 h-3.5 inline-flex" id="back-icon"></span>
-          <span id="back-lobby-label" class="hidden sm:inline">Giriş</span>
+        <button id="btn-back-lobby" type="button" title="Giriş" aria-label="Giriş" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 transition">
+          <span class="w-4 h-4 inline-flex" id="back-icon"></span>
         </button>
-        <span id="online-match-badge" class="hidden items-center gap-1 text-[10px] font-bold text-emerald-300 px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/30 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 online-dot"></span>
-          <span>ONLINE</span>
+        <span id="online-match-badge" title="Online Maç" aria-label="Online Maç" class="hidden items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/30 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 online-dot"></span>
         </span>
         <span id="game-status-pill" class="text-[11px] sm:text-xs font-medium text-amber-300 px-2 py-1 rounded-md bg-amber-500/10 border border-amber-400/20 truncate max-w-[130px] sm:max-w-none">Devam Ediyor</span>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btn-open-history" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-medium text-slate-200 transition">
-          <span class="w-3.5 h-3.5 inline-flex text-sky-300" id="history-btn-icon"></span>
-          <span>Hamleler</span>
-          <span id="move-count-badge" class="px-1.5 py-0.2 rounded bg-slate-700 text-[10px] text-slate-200">0</span>
+        <button id="btn-open-history" type="button" title="Hamleler" aria-label="Hamleler" class="inline-flex items-center gap-1 px-2 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 transition">
+          <span class="w-4 h-4 inline-flex text-sky-300" id="history-btn-icon"></span>
+          <span id="move-count-badge" class="px-1 py-0.2 rounded bg-slate-700 text-[10px] text-slate-200">0</span>
         </button>
 
-        <button id="btn-toggle-view-ingame" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-medium text-slate-200 transition">
-          <span class="w-3.5 h-3.5 inline-flex text-amber-300" id="ingame-view-icon"></span>
-          <span id="ingame-view-label" class="hidden sm:inline">Dönen 3D</span>
+        <button id="btn-toggle-view-ingame" type="button" title="Görünüm Değiştir" aria-label="Görünüm Değiştir" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 transition">
+          <span class="w-4 h-4 inline-flex text-amber-300" id="ingame-view-icon"></span>
         </button>
 
-        <button id="btn-toggle-sound-ingame" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 transition" title="Ses">
-          <span class="w-3.5 h-3.5 inline-flex" id="ingame-sound-icon"></span>
+        <button id="btn-toggle-sound-ingame" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 transition" title="Ses" aria-label="Ses">
+          <span class="w-4 h-4 inline-flex" id="ingame-sound-icon"></span>
         </button>
 
-        <button id="btn-ingame-settings" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-xs font-medium text-slate-200 transition">
-          <span class="w-3.5 h-3.5 inline-flex text-amber-300" id="ingame-settings-icon"></span>
-          <span class="hidden md:inline">Ayarlar</span>
+        <button id="btn-ingame-settings" type="button" title="Ayarlar" aria-label="Ayarlar" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 transition">
+          <span class="w-4 h-4 inline-flex text-amber-300" id="ingame-settings-icon"></span>
         </button>
       </div>
     </header>
@@ -2204,6 +2199,41 @@
         const winnerName = winner === 'w' ? game.p1Name : game.p2Name;
         const loserName = winner === 'w' ? game.p2Name : game.p1Name;
         endGame(winner, 'Pes Edildi', `${loserName} oyundan çekildi, ${winnerName} kazandı.`, true);
+      } else if (msg.event && msg.event.type === 'draw_offer' && !game.isOver) {
+        if (msg.event.fromSide !== game.mySide) {
+          const fromName = msg.event.fromName || 'Rakibiniz';
+          // Use dedicated confirm-style prompt so player can Accept or Reject
+          const modal = document.getElementById('confirm-modal');
+          document.getElementById('confirm-title').textContent = 'Beraberlik Teklifi';
+          document.getElementById('confirm-message').textContent = `${fromName} oyunu berabere bitirmeyi teklif ediyor. Kabul ediyor musunuz?`;
+          document.getElementById('btn-confirm-ok').textContent = 'Kabul Et';
+          document.getElementById('btn-confirm-cancel').textContent = 'Reddet';
+          const cancelBtn = document.getElementById('btn-confirm-cancel');
+          const okBtn = document.getElementById('btn-confirm-ok');
+          const resetConfirmBtns = () => {
+            okBtn.textContent = 'Onayla';
+            cancelBtn.textContent = 'İptal';
+            cancelBtn.removeEventListener('click', onReject);
+          };
+          const onReject = () => {
+            resetConfirmBtns();
+            pushMatchState({ type: 'draw_rejected', fromSide: game.mySide, id: Date.now() });
+            showToast('Beraberlik teklifi reddedildi.');
+          };
+          confirmCallback = () => {
+            resetConfirmBtns();
+            pushMatchState({ type: 'draw_accepted', fromSide: game.mySide, id: Date.now() });
+            endGame('draw', 'Beraberlik', 'Her iki oyuncu da beraberliği kabul etti.');
+          };
+          cancelBtn.addEventListener('click', onReject);
+          modal.classList.remove('hidden');
+        }
+      } else if (msg.event && msg.event.type === 'draw_accepted' && !game.isOver) {
+        endGame('draw', 'Beraberlik', 'Her iki oyuncu da beraberliği kabul etti.', true);
+      } else if (msg.event && msg.event.type === 'draw_rejected' && !game.isOver) {
+        if (msg.event.fromSide !== game.mySide) {
+          showToast('Rakibiniz beraberlik teklifini reddetti.');
+        }
       } else if (msg.event && msg.event.type === 'draw' && !game.isOver) {
         endGame('draw', 'Beraberlik', 'Oyuncular anlaşarak berabere bitirdi.', true);
       } else if (msg.event && msg.event.type === 'restart') {
@@ -2369,14 +2399,14 @@
         p2 = (match && getUserByOwnerId(match.blackOwnerId)) || { wins: 0, losses: 0, draws: 0 };
         document.getElementById('online-match-badge').classList.remove('hidden');
         document.getElementById('online-match-badge').classList.add('inline-flex');
-        document.getElementById('back-lobby-label').textContent = 'Online';
+        const _bl = document.getElementById('btn-back-lobby'); if (_bl) _bl.title = 'Online';
         if (viewToggleBtn) viewToggleBtn.classList.add('hidden');
       } else {
         p1 = lookupPlayer(game.p1Name) || { wins: 0, losses: 0, draws: 0 };
         p2 = lookupPlayer(game.p2Name) || { wins: 0, losses: 0, draws: 0 };
         document.getElementById('online-match-badge').classList.add('hidden');
         document.getElementById('online-match-badge').classList.remove('inline-flex');
-        document.getElementById('back-lobby-label').textContent = 'Giriş';
+        const _bl = document.getElementById('btn-back-lobby'); if (_bl) _bl.title = 'Giriş';
         if (viewToggleBtn) viewToggleBtn.classList.remove('hidden');
       }
       document.getElementById('hud-p1-name').textContent = game.p1Name;
@@ -2446,9 +2476,20 @@
 
     function updateInGameTopControls() {
       const isRot = settings.viewMode === 'rotate';
-      document.getElementById('ingame-view-icon').innerHTML = isRot ? UI_ICONS.rotate : UI_ICONS.topdown;
-      document.getElementById('ingame-view-label').textContent = isRot ? 'Dönen 3D' : 'Üstten 3D';
-      document.getElementById('ingame-sound-icon').innerHTML = settings.soundEnabled ? UI_ICONS.soundOn : UI_ICONS.soundOff;
+      const viewIcon = document.getElementById('ingame-view-icon');
+      if (viewIcon) viewIcon.innerHTML = isRot ? UI_ICONS.rotate : UI_ICONS.topdown;
+      const viewBtn = document.getElementById('btn-toggle-view-ingame');
+      if (viewBtn) viewBtn.title = isRot ? 'Dönen 3D' : 'Üstten 3D';
+      const soundIcon = document.getElementById('ingame-sound-icon');
+      if (soundIcon) soundIcon.innerHTML = settings.soundEnabled ? UI_ICONS.soundOn : UI_ICONS.soundOff;
+
+      // In online mode during an active game: hide back button, undo button, and restart button
+      const backBtn = document.getElementById('btn-back-lobby');
+      if (backBtn) backBtn.classList.toggle('hidden', game.isOnline && !game.isOver);
+      const undoBtn = document.getElementById('btn-undo');
+      if (undoBtn) undoBtn.classList.toggle('hidden', game.isOnline);
+      const restartBtn = document.getElementById('btn-restart-game');
+      if (restartBtn) restartBtn.classList.toggle('hidden', game.isOnline && !game.isOver);
     }
 
     function renderGameScreen() { sync3DPiecesAndMarkers(); renderHUD(); }
@@ -3296,7 +3337,14 @@
 
             // Delete Firestore user doc first (while still authenticated)
             if (firebaseDb) {
-              await firebaseDb.collection('users').doc(userKey).delete();
+              try {
+                await firebaseDb.collection('users').doc(userKey).delete();
+              } catch (delErr) {
+                const dCode = delErr && delErr.code ? delErr.code : '';
+                if (dCode !== 'not-found') {
+                  throw new Error('Firestore silme izni hatası. Kurallarda users için allow delete: if request.auth != null; ayarını yayınlayın.');
+                }
+              }
             }
             delete onlineDB.users[userKey];
             cacheOnlineDBLocal();
@@ -3565,6 +3613,10 @@
       });
 
       document.getElementById('btn-back-lobby').addEventListener('click', () => {
+        if (game.isOnline && !game.isOver) {
+          showToast('Aktif online maçtan çıkmak için Pes Et veya Beraberlik teklifini kullanın.');
+          return;
+        }
         stopTimer();
         document.getElementById('game-screen').classList.add('hidden');
         if (game.isOnline && getCurrentOnlineUser()) {
@@ -3600,10 +3652,18 @@
       });
 
       document.getElementById('btn-offer-draw').addEventListener('click', () => {
-        if (!game.isOver) showConfirm('Beraberlik Teklifi', 'Beraberlik ile oyunu bitirmek istiyor musunuz?', () => {
-          if (game.isOnline) pushMatchState({ type: 'draw' });
-          endGame('draw', 'Beraberlik', 'Oyuncular anlaşarak berabere bitirdi.');
-        });
+        if (game.isOver) return;
+        if (game.isOnline) {
+          showConfirm('Beraberlik Teklifi', 'Rakibinize beraberlik teklifi gönderilsin mi? Kabul ederse oyun berabere biter.', () => {
+            const myName = game.mySide === 'w' ? game.p1Name : game.p2Name;
+            pushMatchState({ type: 'draw_offer', fromSide: game.mySide, fromName: myName, id: Date.now() });
+            showToast('Beraberlik teklifi gönderildi. Rakibin onayı bekleniyor...');
+          });
+        } else {
+          showConfirm('Beraberlik Teklifi', 'Beraberlik ile oyunu bitirmek istiyor musunuz?', () => {
+            endGame('draw', 'Beraberlik', 'Oyuncular anlaşarak berabere bitirdi.');
+          });
+        }
       });
       document.getElementById('btn-resign').addEventListener('click', () => {
         if (game.isOver) return;
