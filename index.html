@@ -1146,6 +1146,51 @@
     let firestoreUnsubs = [];
     let lastMatchEventKey = '';
     let handledAcceptedInviteIds = new Set();
+    let presenceIntervalId = null;
+    let presenceRefreshIntervalId = null;
+    const ONLINE_TIMEOUT_MS = 50000;
+
+    function isUserOnline(u) {
+      if (!u || !u.isOnline) return false;
+      const last = Number(u.lastSeen || 0);
+      return last > 0 && (Date.now() - last) < ONLINE_TIMEOUT_MS;
+    }
+
+    function updateMyPresence(isOnline) {
+      const key = currentOnlineUserKey;
+      if (!key) return;
+      const now = Date.now();
+      if (onlineDB.users[key]) {
+        onlineDB.users[key].isOnline = !!isOnline;
+        onlineDB.users[key].lastSeen = now;
+      }
+      if (firebaseDb && firebaseAuth && firebaseAuth.currentUser) {
+        firebaseDb.collection('users').doc(key).update({
+          isOnline: !!isOnline,
+          lastSeen: now
+        }).catch(() => {});
+      }
+    }
+
+    function startPresenceHeartbeat() {
+      stopPresenceHeartbeat();
+      updateMyPresence(document.visibilityState === 'visible');
+      presenceIntervalId = setInterval(() => {
+        if (currentOnlineUserKey && document.visibilityState === 'visible') {
+          updateMyPresence(true);
+        }
+      }, 20000);
+      if (!presenceRefreshIntervalId) {
+        presenceRefreshIntervalId = setInterval(() => {
+          if (!document.getElementById('online-hub-screen').classList.contains('hidden')) renderOnlineHub();
+          if (game.isOnline && !document.getElementById('game-screen').classList.contains('hidden')) renderHUD();
+        }, 15000);
+      }
+    }
+
+    function stopPresenceHeartbeat() {
+      if (presenceIntervalId) { clearInterval(presenceIntervalId); presenceIntervalId = null; }
+    }
 
     function usernameToAuthEmail(username) {
       const k = username.trim().toLowerCase();
@@ -1274,9 +1319,23 @@
           firebaseAuth.onAuthStateChanged((fbUser) => {
             if (fbUser) {
               startFirestoreListeners();
+              startPresenceHeartbeat();
             } else {
+              stopPresenceHeartbeat();
               stopFirestoreListeners();
             }
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (currentOnlineUserKey) updateMyPresence(document.visibilityState === 'visible');
+          });
+          window.addEventListener('focus', () => {
+            if (currentOnlineUserKey && document.visibilityState === 'visible') updateMyPresence(true);
+          });
+          window.addEventListener('pagehide', () => {
+            if (currentOnlineUserKey) updateMyPresence(false);
+          });
+          window.addEventListener('beforeunload', () => {
+            if (currentOnlineUserKey) updateMyPresence(false);
           });
         } else {
           startFirestoreListeners();
@@ -1967,11 +2026,45 @@
       }
     }
 
+    let activePieceAnims = [];
+    let lastAnimatedMoveSig = '';
+
+    function queuePieceAnimation(mesh, fromR, fromC, toR, toC, pieceType, isCapture) {
+      if (!mesh) return;
+      const fromX = fromC - 3.5, fromZ = fromR - 3.5;
+      const toX = toC - 3.5, toZ = toR - 3.5;
+      const dx = toX - fromX, dz = toZ - fromZ;
+      const dist = Math.hypot(dx, dz) || 1;
+      const type = pieceType || 'p';
+      let duration = 340;
+      if (type === 'n') duration = 460;
+      else if (type === 'p') duration = dist > 1.5 ? 360 : 280;
+      else if (type === 'r') duration = Math.min(540, 280 + dist * 46);
+      else if (type === 'b') duration = Math.min(580, 300 + dist * 48);
+      else if (type === 'q') duration = Math.min(640, 340 + dist * 46);
+      else if (type === 'k') duration = 400;
+
+      mesh.position.set(fromX, 0, fromZ);
+      activePieceAnims.push({
+        mesh, fromX, fromZ, toX, toZ,
+        pieceType: type,
+        dist,
+        isCapture: !!isCapture,
+        dirX: dx / dist,
+        dirZ: dz / dist,
+        baseRotY: mesh.rotation.y || 0,
+        startTime: performance.now(),
+        duration
+      });
+    }
+
     function sync3DPiecesAndMarkers() {
       if (!piecesGroup) return;
       piecesGroup.clear();
       markersGroup.clear();
+      activePieceAnims = [];
 
+      const meshMap = {};
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           const p = game.board[r][c];
@@ -1982,8 +2075,34 @@
             mesh.userData = { r, c };
             mesh.traverse(child => { child.userData = { r, c }; });
             piecesGroup.add(mesh);
+            meshMap[`${r},${c}`] = { mesh, type: p.type };
           }
         }
+      }
+
+      // Trigger smooth piece-specific animation when a new move occurred (local or remote online)
+      if (game.lastMove && game.lastMove.from && game.lastMove.to) {
+        const lm = game.lastMove;
+        const moveSig = `${game.history.length}:${lm.from.r},${lm.from.c}-${lm.to.r},${lm.to.c}`;
+        if (moveSig !== lastAnimatedMoveSig) {
+          lastAnimatedMoveSig = moveSig;
+          const moved = meshMap[`${lm.to.r},${lm.to.c}`];
+          if (moved) {
+            const pType = lm.pieceType || moved.type;
+            queuePieceAnimation(moved.mesh, lm.from.r, lm.from.c, lm.to.r, lm.to.c, pType, lm.isCapture);
+            // Simultaneous rook slide for castling (king moved 2 squares horizontally)
+            if (pType === 'k' && Math.abs(lm.to.c - lm.from.c) === 2) {
+              const row = lm.to.r;
+              if (lm.to.c === 6 && meshMap[`${row},5`]) {
+                queuePieceAnimation(meshMap[`${row},5`].mesh, row, 7, row, 5, 'r', false);
+              } else if (lm.to.c === 2 && meshMap[`${row},3`]) {
+                queuePieceAnimation(meshMap[`${row},3`].mesh, row, 0, row, 3, 'r', false);
+              }
+            }
+          }
+        }
+      } else {
+        lastAnimatedMoveSig = '';
       }
 
       if (game.lastMove) {
@@ -2056,6 +2175,76 @@
             p1LampMesh.material.color.setHex(0x334155); p1LampMesh.material.emissive.setHex(0x000000); p1PointLight.intensity = 0;
           } else {
             p1PointLight.intensity = 0; p2PointLight.intensity = 0;
+          }
+        }
+        // Update active piece-specific 3D animations
+        if (activePieceAnims.length > 0) {
+          const nowMs = performance.now();
+          for (let i = activePieceAnims.length - 1; i >= 0; i--) {
+            const a = activePieceAnims[i];
+            const rawT = Math.min(1, (nowMs - a.startTime) / a.duration);
+            // Piece-tailored easing curve
+            let eased;
+            if (a.pieceType === 'r' || a.pieceType === 'p') {
+              eased = 1 - Math.pow(1 - rawT, 3); // crisp easeOutCubic slide
+            } else if (a.pieceType === 'n') {
+              eased = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2; // smooth leap arc
+            } else {
+              eased = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2; // regal easeInOutCubic
+            }
+
+            const curX = a.fromX + (a.toX - a.fromX) * eased;
+            const curZ = a.fromZ + (a.toZ - a.fromZ) * eased;
+            let curY = 0;
+            let tilt = 0;
+
+            if (a.pieceType === 'n') {
+              // High parabolic jump over pieces with subtle mid-air pitch and soft landing bounce
+              curY = Math.sin(eased * Math.PI) * 1.48;
+              if (rawT > 0.88) {
+                const bt = (rawT - 0.88) / 0.12;
+                curY += Math.sin(bt * Math.PI) * 0.08;
+              }
+              tilt = Math.sin(rawT * Math.PI * 2) * 0.18;
+            } else if (a.pieceType === 'p') {
+              const lift = a.dist > 1.5 ? 0.24 : 0.13;
+              curY = Math.sin(eased * Math.PI) * lift;
+              tilt = Math.sin(eased * Math.PI) * 0.09;
+            } else if (a.pieceType === 'r') {
+              // Crisp grounded mechanical slide
+              curY = Math.sin(eased * Math.PI) * 0.05;
+              tilt = Math.sin(eased * Math.PI) * 0.04;
+            } else if (a.pieceType === 'b') {
+              // Sleek diagonal sweep with subtle lift
+              curY = Math.sin(eased * Math.PI) * 0.24;
+              tilt = Math.sin(eased * Math.PI) * 0.11;
+            } else if (a.pieceType === 'q') {
+              // Regal gliding arc
+              curY = Math.sin(eased * Math.PI) * 0.34;
+              tilt = Math.sin(eased * Math.PI) * 0.08;
+            } else if (a.pieceType === 'k') {
+              // Dignified slow royal step
+              curY = Math.sin(eased * Math.PI) * 0.20;
+              tilt = Math.sin(eased * Math.PI) * 0.06;
+            }
+
+            if (a.isCapture && rawT > 0.82) {
+              const ct = (rawT - 0.82) / 0.18;
+              curY += Math.sin(ct * Math.PI) * 0.12;
+            }
+
+            a.mesh.position.set(curX, curY, curZ);
+            // Apply subtle tilt along travel direction
+            a.mesh.rotation.x = a.dirZ * tilt;
+            a.mesh.rotation.z = -a.dirX * tilt;
+
+            if (rawT >= 1) {
+              a.mesh.position.set(a.toX, 0, a.toZ);
+              a.mesh.rotation.x = 0;
+              a.mesh.rotation.z = 0;
+              a.mesh.rotation.y = a.baseRotY;
+              activePieceAnims.splice(i, 1);
+            }
           }
         }
         renderer.render(scene, camera);
@@ -2293,7 +2482,13 @@
       }
       game.enPassant = move.doublePawn ? { r: (fromR + move.r) / 2, c: fromC } : null;
       game.halfMoveClock = (piece.type === 'p' || captured) ? 0 : game.halfMoveClock + 1;
-      game.lastMove = { from: { r: fromR, c: fromC }, to: { r: move.r, c: move.c } };
+      game.lastMove = {
+        from: { r: fromR, c: fromC },
+        to: { r: move.r, c: move.c },
+        pieceType: piece.type,
+        isCapture: !!captured,
+        castle: move.castle || null
+      };
       game.selected = null; game.legalMoves = [];
 
       const opp = game.turn === 'w' ? 'b' : 'w';
@@ -2409,8 +2604,15 @@
         const _bl = document.getElementById('btn-back-lobby'); if (_bl) _bl.title = 'Giriş';
         if (viewToggleBtn) viewToggleBtn.classList.remove('hidden');
       }
-      document.getElementById('hud-p1-name').textContent = game.p1Name;
-      document.getElementById('hud-p2-name').textContent = game.p2Name;
+      if (game.isOnline) {
+        const p1On = isUserOnline(p1);
+        const p2On = isUserOnline(p2);
+        document.getElementById('hud-p1-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full shrink-0 ${p1On ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}" title="${p1On ? 'Çevrimiçi' : 'Çevrimdışı'}"></span><span>${escapeHtml(game.p1Name)}</span></span>`;
+        document.getElementById('hud-p2-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full shrink-0 ${p2On ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}" title="${p2On ? 'Çevrimiçi' : 'Çevrimdışı'}"></span><span>${escapeHtml(game.p2Name)}</span></span>`;
+      } else {
+        document.getElementById('hud-p1-name').textContent = game.p1Name;
+        document.getElementById('hud-p2-name').textContent = game.p2Name;
+      }
       document.getElementById('hud-p1-record').textContent = `${p1.wins}G • ${p1.losses}M • ${p1.draws}B`;
       document.getElementById('hud-p2-record').textContent = `${p2.wins}G • ${p2.losses}M • ${p2.draws}B`;
       document.getElementById('hud-p1-avatar').innerHTML = renderPieceSVG('k', settings.p1Color);
@@ -2608,16 +2810,24 @@
       } else {
         friendsEl.innerHTML = '';
         friends.forEach(f => {
+          const online = isUserOnline(f);
+          const dotClass = online ? 'bg-emerald-400 online-dot' : 'bg-rose-500';
+          const statusLabel = online ? 'Çevrimiçi' : 'Çevrimdışı';
+          const statusColor = online ? 'text-emerald-400' : 'text-rose-400';
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-white/10 hover:border-amber-400/50 transition text-left';
           btn.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 p-1.5 shrink-0">${renderPieceSVG('n', '#38bdf8')}</div>
+              <div class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 p-1.5 shrink-0 relative">
+                ${renderPieceSVG('n', '#38bdf8')}
+                <span title="${statusLabel}" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-900 ${dotClass}"></span>
+              </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span class="w-2 h-2 rounded-full ${dotClass} shrink-0" title="${statusLabel}"></span>
                   <span class="text-sm font-semibold text-white truncate">${escapeHtml(f.username)}</span>
+                  <span class="text-[10px] font-medium ${statusColor} shrink-0">${statusLabel}</span>
                 </div>
                 <div class="text-[11px] font-mono text-amber-300/90">${escapeHtml(f.ownerId)}</div>
               </div>
@@ -2761,7 +2971,8 @@
       if (!f) return;
       selectedFriendOwnerId = ownerId;
       selectedInviteSide = 'w';
-      document.getElementById('friend-action-name').textContent = f.username;
+      const fOnline = isUserOnline(f);
+      document.getElementById('friend-action-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${fOnline ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}"></span><span>${escapeHtml(f.username)}</span><span class="text-[10px] font-medium ${fOnline ? 'text-emerald-400' : 'text-rose-400'}">${fOnline ? 'Çevrimiçi' : 'Çevrimdışı'}</span></span>`;
       document.getElementById('friend-action-owner-id').textContent = f.ownerId;
       document.getElementById('friend-action-stats').textContent = `${f.wins || 0}G • ${f.losses || 0}M • ${f.draws || 0}B`;
       updateInviteSideUI();
@@ -3267,6 +3478,8 @@
 
       document.getElementById('btn-online-logout').addEventListener('click', () => {
         showConfirm('Çıkış Yap', 'Online hesabınızdan çıkış yapılsın mı?', () => {
+          updateMyPresence(false);
+          stopPresenceHeartbeat();
           if (firebaseAuth) { try { firebaseAuth.signOut(); } catch (e) {} }
           stopFirestoreListeners();
           setOnlineSession(null);
