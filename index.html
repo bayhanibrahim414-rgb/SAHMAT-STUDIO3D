@@ -167,67 +167,85 @@
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
 
     /* ==================== LIGHT / DARK THEME SYSTEM ==================== */
+    /* Prevent WebGL white-flash compositing glitches on mobile/Safari dark mode */
+    html.theme-dark, html.theme-dark body, html.theme-dark #game-screen, html.theme-dark #online-hub-screen {
+      background-color: #0b0e14 !important;
+      background-image: radial-gradient(circle at 50% 0%, #1d2536 0%, #090c12 72%) !important;
+      color-scheme: dark;
+    }
+    html.theme-dark #three-container, html.theme-dark #three-container canvas {
+      background-color: #0b0e14 !important;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+    html.theme-light { color-scheme: light; }
     html.theme-light, html.theme-light body {
-      background: radial-gradient(circle at 50% 0%, #ffffff 0%, #eef2f8 62%, #dfe7f2 100%) !important;
-      color: #0f172a !important;
+      background: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f5efe3 52%, #e6dccb 100%) !important;
+      color: #1c1917 !important;
+    }
+    html.theme-light #game-screen, html.theme-light #online-hub-screen {
+      background: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f2ebe0 60%, #e4dac9 100%) !important;
     }
     html.theme-light .glass-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.96)) !important;
-      border: 1px solid rgba(15, 23, 42, 0.11) !important;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12) !important;
+      background: linear-gradient(160deg, rgba(255, 253, 248, 0.96), rgba(246, 240, 229, 0.96)) !important;
+      border: 1px solid rgba(120, 92, 48, 0.16) !important;
+      box-shadow: 0 20px 44px rgba(68, 50, 24, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
     }
-    html.theme-light #three-container {
-      background: radial-gradient(circle at 50% 48%, #f8fafc 0%, #d8e2ef 90%) !important;
+    html.theme-light #three-container, html.theme-light #three-container canvas {
+      background: radial-gradient(circle at 50% 48%, #faf6ee 0%, #ded5c4 90%) !important;
     }
-    html.theme-light .text-white { color: #0f172a !important; }
-    html.theme-light .text-slate-100 { color: #0f172a !important; }
-    html.theme-light .text-slate-200 { color: #1e293b !important; }
-    html.theme-light .text-slate-300 { color: #334155 !important; }
-    html.theme-light .text-slate-400 { color: #475569 !important; }
-    html.theme-light .text-slate-500 { color: #64748b !important; }
-    html.theme-light .text-amber-200, html.theme-light .text-amber-300 { color: #b45309 !important; }
-    html.theme-light .text-emerald-200, html.theme-light .text-emerald-300 { color: #047857 !important; }
-    html.theme-light .text-sky-300 { color: #0369a1 !important; }
-    html.theme-light .text-rose-200, html.theme-light .text-rose-300 { color: #be123c !important; }
+    html.theme-light .text-white { color: #1c1917 !important; }
+    html.theme-light .text-slate-100 { color: #1c1917 !important; }
+    html.theme-light .text-slate-200 { color: #292524 !important; }
+    html.theme-light .text-slate-300 { color: #44403c !important; }
+    html.theme-light .text-slate-400 { color: #57534e !important; }
+    html.theme-light .text-slate-500 { color: #78716c !important; }
+    html.theme-light .text-amber-200, html.theme-light .text-amber-300 { color: #92400e !important; }
+    html.theme-light .text-emerald-200, html.theme-light .text-emerald-300 { color: #065f46 !important; }
+    html.theme-light .text-sky-300 { color: #075985 !important; }
+    html.theme-light .text-rose-200, html.theme-light .text-rose-300 { color: #9f1239 !important; }
     html.theme-light .bg-amber-500, html.theme-light .bg-emerald-500,
-    html.theme-light .from-amber-400, html.theme-light .from-emerald-500 { color: #0f172a !important; }
+    html.theme-light .from-amber-400, html.theme-light .from-emerald-500 { color: #1c1917 !important; }
     html.theme-light .bg-amber-500.text-white, html.theme-light .bg-rose-500.text-white,
     html.theme-light .bg-rose-600.text-white, html.theme-light .bg-emerald-600.text-white { color: #ffffff !important; }
 
     html.theme-light .bg-slate-950\/90,
     html.theme-light .bg-slate-950\/85,
     html.theme-light .bg-slate-950\/80,
+    html.theme-light .bg-slate-950\/75,
     html.theme-light .bg-slate-950\/70,
     html.theme-light .bg-slate-950\/60,
-    html.theme-light .bg-slate-950 { background-color: rgba(255, 255, 255, 0.92) !important; }
+    html.theme-light .bg-slate-950 { background-color: rgba(255, 253, 249, 0.94) !important; }
     html.theme-light .bg-slate-900\/95,
     html.theme-light .bg-slate-900\/90,
     html.theme-light .bg-slate-900\/85,
     html.theme-light .bg-slate-900\/80,
+    html.theme-light .bg-slate-900\/75,
     html.theme-light .bg-slate-900\/70,
     html.theme-light .bg-slate-900\/60,
     html.theme-light .bg-slate-900\/50,
     html.theme-light .bg-slate-900\/40,
-    html.theme-light .bg-slate-900 { background-color: rgba(241, 245, 249, 0.95) !important; }
+    html.theme-light .bg-slate-900 { background-color: rgba(244, 237, 224, 0.94) !important; }
     html.theme-light .bg-slate-800\/90,
     html.theme-light .bg-slate-800\/80,
-    html.theme-light .bg-slate-800 { background-color: #e2e8f0 !important; }
+    html.theme-light .bg-slate-800 { background-color: #e6dccb !important; }
     html.theme-light .hover\:bg-slate-700:hover,
-    html.theme-light .hover\:bg-slate-800:hover { background-color: #cbd5e1 !important; }
+    html.theme-light .hover\:bg-slate-800:hover { background-color: #d8cab3 !important; }
 
     html.theme-light .border-white\/5,
     html.theme-light .border-white\/10,
     html.theme-light .border-white\/15,
-    html.theme-light .border-white\/20 { border-color: rgba(15, 23, 42, 0.12) !important; }
+    html.theme-light .border-white\/20 { border-color: rgba(120, 92, 48, 0.16) !important; }
     html.theme-light input, html.theme-light textarea, html.theme-light select {
-      background-color: #ffffff !important;
-      color: #0f172a !important;
-      border-color: rgba(15, 23, 42, 0.18) !important;
+      background-color: #fffdf9 !important;
+      color: #1c1917 !important;
+      border-color: rgba(120, 92, 48, 0.24) !important;
     }
-    html.theme-light input::placeholder { color: #94a3b8 !important; }
+    html.theme-light input::placeholder { color: #a8a29e !important; }
     html.theme-light .bg-black\/80,
     html.theme-light .bg-black\/75,
-    html.theme-light .bg-black\/70 { background-color: rgba(15, 23, 42, 0.45) !important; }
+    html.theme-light .bg-black\/70 { background-color: rgba(28, 25, 23, 0.45) !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
@@ -381,9 +399,14 @@
 
           <!-- User avatar + username + unique owner ID + '+' Add Friend button -->
           <div class="flex items-center gap-2 flex-wrap min-w-0">
-            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 min-w-0">
+            <div class="flex items-center gap-2 px-2 py-1 rounded-xl bg-slate-900/90 border border-emerald-500/30 min-w-0">
+              <button id="btn-change-avatar" type="button" title="Profil fotoğrafı seç" aria-label="Profil fotoğrafı seç" class="relative w-8 h-8 rounded-full overflow-hidden border border-amber-400/50 bg-slate-800 shrink-0 flex items-center justify-center">
+                <span id="online-my-avatar-wrap" class="w-full h-full flex items-center justify-center p-1"></span>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-slate-900/90 border border-white/20 p-0.5 text-amber-300 inline-flex" id="online-avatar-cam-icon"></span>
+              </button>
+              <input id="online-avatar-input" type="file" accept="image/*" class="hidden" />
               <span class="w-2 h-2 rounded-full bg-emerald-400 online-dot shrink-0"></span>
-              <span id="online-my-username" class="text-xs sm:text-sm font-bold text-white truncate max-w-[110px] sm:max-w-[160px]">kullanici</span>
+              <span id="online-my-username" class="text-xs sm:text-sm font-bold text-white truncate max-w-[100px] sm:max-w-[150px]">kullanici</span>
               <button id="btn-copy-owner-id" type="button" title="Sahip Kimliğini Kopyala"
                 class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-[11px] font-mono font-bold text-amber-300 transition shrink-0">
                 <span id="online-my-owner-id">#------</span>
@@ -633,6 +656,7 @@
         <label for="add-friend-input" class="text-xs text-slate-300 block">Arkadaşınızın <strong>Sahip Kimliği</strong> (başında <strong>#</strong> ile) veya <strong>Kullanıcı Adı</strong></label>
         <input id="add-friend-input" type="text" maxlength="24" placeholder="Örn: #A7K9M2 veya emre34"
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
+        <div id="add-friend-suggestions" class="hidden max-h-48 overflow-y-auto space-y-1.5 pt-1"></div>
         <div id="add-friend-feedback" class="hidden text-xs rounded-lg px-3 py-2 border"></div>
       </div>
       <div class="flex gap-2">
@@ -654,6 +678,10 @@
       <div class="space-y-1">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/30 text-xs font-mono font-bold text-amber-300" id="friend-action-owner-id">#------</div>
         <div id="friend-action-stats" class="text-xs text-slate-400 pt-1">0G • 0M • 0B</div>
+        <div id="friend-action-h2h" class="mt-2 p-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs space-y-0.5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Bu Kişiye Karşı</div>
+          <div id="friend-action-h2h-vals" class="font-semibold text-slate-200">0 Galibiyet • 0 Beraberlik • 0 Mağlubiyet</div>
+        </div>
       </div>
       <div class="space-y-2 text-left">
         <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Taraf Seçimi</label>
@@ -715,10 +743,10 @@
           <label class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Uygulama Teması</label>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-ui-theme="light" class="ui-theme-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition">
-              <span>☀️</span><span>Açık Tema</span>
+              <span class="w-4 h-4 inline-flex text-amber-500" id="theme-sun-icon"></span><span>Açık Tema</span>
             </button>
             <button type="button" data-ui-theme="dark" class="ui-theme-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition">
-              <span>🌙</span><span>Koyu Tema</span>
+              <span class="w-4 h-4 inline-flex text-sky-300" id="theme-moon-icon"></span><span>Koyu Tema</span>
             </button>
           </div>
         </div>
@@ -994,6 +1022,9 @@
   <script>
     // ==================== CUSTOM SVG UI ICONS (ZERO EMOJIS) ====================
     const UI_ICONS = {
+      sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`,
+      moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
       users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
       trophy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
       swap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>`,
@@ -1561,33 +1592,63 @@
 
     // ==================== WEB AUDIO ====================
     let audioCtx = null;
+    function playWoodKnock(now, pitch, vol, dur) {
+      // Hollow hardwood body resonance
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitch, now);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 0.42, now + dur);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.025);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + dur + 0.03);
+
+      // Filtered noise transient simulating wooden piece base tapping board
+      const bufSize = Math.floor(audioCtx.sampleRate * 0.035);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(pitch * 4.5, now);
+      filter.Q.setValueAtTime(2.6, now);
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(vol * 0.95, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      noise.connect(filter); filter.connect(nGain); nGain.connect(audioCtx.destination);
+      noise.start(now);
+    }
+
     function playSound(type) {
       if (!settings.soundEnabled) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.connect(gain); gain.connect(audioCtx.destination);
         if (type === 'move') {
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(210, now); osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
-          gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.start(now); osc.stop(now + 0.09);
+          playWoodKnock(now, 235 + (Math.random() * 24 - 12), 0.26, 0.075);
         } else if (type === 'capture') {
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(175, now); osc.frequency.exponentialRampToValueAtTime(60, now + 0.13);
-          gain.gain.setValueAtTime(0.22, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-          osc.start(now); osc.stop(now + 0.14);
+          // Double weighty hardwood clack for capture
+          playWoodKnock(now, 185, 0.30, 0.09);
+          playWoodKnock(now + 0.055, 290, 0.20, 0.065);
         } else if (type === 'check') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
-          gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.start(now); osc.stop(now + 0.25);
+          playWoodKnock(now, 260, 0.24, 0.08);
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now + 0.02); osc.frequency.exponentialRampToValueAtTime(740, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + 0.02); osc.stop(now + 0.29);
         } else if (type === 'win') {
+          playWoodKnock(now, 210, 0.28, 0.09);
           [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
             const o = audioCtx.createOscillator(), g = audioCtx.createGain();
             o.type = 'triangle'; o.connect(g); g.connect(audioCtx.destination);
-            const t = now + idx * 0.09; o.frequency.setValueAtTime(freq, t);
-            g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-            o.start(t); o.stop(t + 0.32);
+            const t = now + 0.08 + idx * 0.1; o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.13, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+            o.start(t); o.stop(t + 0.37);
           });
         }
       } catch (e) {}
@@ -1615,9 +1676,19 @@
       if (game.isOnline) {
         const me = getCurrentOnlineUser();
         if (me) {
-          if (winnerSide === game.mySide) me.wins += 1;
-          else if (winnerSide === 'draw') me.draws += 1;
-          else me.losses += 1;
+          if (!me.h2h) me.h2h = {};
+          const oppId = game.oppOwnerId;
+          if (oppId && !me.h2h[oppId]) me.h2h[oppId] = { w: 0, l: 0, d: 0 };
+          if (winnerSide === game.mySide) {
+            me.wins += 1;
+            if (oppId) me.h2h[oppId].w += 1;
+          } else if (winnerSide === 'draw') {
+            me.draws += 1;
+            if (oppId) me.h2h[oppId].d += 1;
+          } else {
+            me.losses += 1;
+            if (oppId) me.h2h[oppId].l += 1;
+          }
           fbSaveUserByOwnerId(me.ownerId);
           saveOnlineDB();
         }
@@ -1883,7 +1954,8 @@
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(42, (container.clientWidth || 800) / (container.clientHeight || 600), 0.1, 100);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+      renderer.setClearColor(settings.uiTheme === "dark" ? 0x0b0e14 : 0xf2ebe0, 1);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(container.clientWidth || 800, container.clientHeight || 600);
       renderer.shadowMap.enabled = true;
@@ -2036,13 +2108,13 @@
       const dx = toX - fromX, dz = toZ - fromZ;
       const dist = Math.hypot(dx, dz) || 1;
       const type = pieceType || 'p';
-      let duration = 340;
-      if (type === 'n') duration = 460;
-      else if (type === 'p') duration = dist > 1.5 ? 360 : 280;
-      else if (type === 'r') duration = Math.min(540, 280 + dist * 46);
-      else if (type === 'b') duration = Math.min(580, 300 + dist * 48);
-      else if (type === 'q') duration = Math.min(640, 340 + dist * 46);
-      else if (type === 'k') duration = 400;
+      let duration = 520;
+      if (type === 'n') duration = 720;
+      else if (type === 'p') duration = dist > 1.5 ? 560 : 440;
+      else if (type === 'r') duration = Math.min(820, 440 + dist * 72);
+      else if (type === 'b') duration = Math.min(880, 460 + dist * 75);
+      else if (type === 'q') duration = Math.min(960, 520 + dist * 72);
+      else if (type === 'k') duration = 620;
 
       mesh.position.set(fromX, 0, fromZ);
       activePieceAnims.push({
@@ -2425,6 +2497,50 @@
         }
       } else if (msg.event && msg.event.type === 'draw' && !game.isOver) {
         endGame('draw', 'Beraberlik', 'Oyuncular anlaşarak berabere bitirdi.', true);
+      } else if (msg.event && msg.event.type === 'rematch_offer') {
+        if (msg.event.fromSide !== game.mySide) {
+          document.getElementById('gameover-modal').classList.add('hidden');
+          const fromName = msg.event.fromName || 'Rakibiniz';
+          const modal = document.getElementById('confirm-modal');
+          document.getElementById('confirm-title').textContent = 'Tekrar Oyna Teklifi';
+          document.getElementById('confirm-message').textContent = `${fromName} tekrar oynamak istiyor. Kabul ediyor musunuz?`;
+          const okBtn = document.getElementById('btn-confirm-ok');
+          const cancelBtn = document.getElementById('btn-confirm-cancel');
+          okBtn.textContent = 'Tekrar Oyna';
+          cancelBtn.textContent = 'Ana Menüye Dön';
+          const resetBtns = () => {
+            okBtn.textContent = 'Onayla';
+            cancelBtn.textContent = 'İptal';
+            cancelBtn.removeEventListener('click', onDecline);
+          };
+          const onDecline = () => {
+            resetBtns();
+            pushMatchState({ type: 'rematch_declined', fromSide: game.mySide, id: Date.now() });
+            document.getElementById('game-screen').classList.add('hidden');
+            game.isOnline = false;
+            openOnlineHub();
+          };
+          confirmCallback = () => {
+            resetBtns();
+            startNewGame(true);
+            pushMatchState({ type: 'rematch_accepted', fromSide: game.mySide, id: Date.now() });
+            showToast('Yeni maç başladı!');
+          };
+          cancelBtn.addEventListener('click', onDecline);
+          modal.classList.remove('hidden');
+        }
+      } else if (msg.event && msg.event.type === 'rematch_accepted') {
+        document.getElementById('gameover-modal').classList.add('hidden');
+        startNewGame(true);
+        showToast('Rakip tekrar oynamayı kabul etti! Yeni maç başladı.');
+      } else if (msg.event && msg.event.type === 'rematch_declined') {
+        if (msg.event.fromSide !== game.mySide) {
+          showToast('Rakip tekrar oynamayı reddetti, online menüye dönüldü.');
+          document.getElementById('gameover-modal').classList.add('hidden');
+          document.getElementById('game-screen').classList.add('hidden');
+          game.isOnline = false;
+          openOnlineHub();
+        }
       } else if (msg.event && msg.event.type === 'restart') {
         startNewGame(true);
         showToast('Rakip yeni oyun başlattı.');
@@ -2434,8 +2550,12 @@
         const oppMoves = getAllLegalMoves(game.board, game.turn, game.castling, game.enPassant);
         if (oppInCheck && oppMoves.length === 0 && !game.isOver) {
           const winner = game.turn === 'w' ? 'b' : 'w';
-          playSound('win');
-          endGame(winner, 'Şah Mat!', `${winner === 'w' ? game.p1Name : game.p2Name} oyunu kazandı.`, true);
+          game.isOver = true; stopTimer();
+          playSound('win'); renderGameScreen();
+          showToast('Şah Mat! Tahtayı inceleyin...');
+          setTimeout(() => {
+            endGame(winner, 'Şah Mat!', `${winner === 'w' ? game.p1Name : game.p2Name} oyunu kazandı.`, true);
+          }, 2200);
         } else if (!oppInCheck && oppMoves.length === 0 && !game.isOver) {
           endGame('draw', 'Pat (Beraberlik)', 'Yasal hamle kalmadı.', true);
         }
@@ -2502,8 +2622,12 @@
 
       if (isMate) {
         const winner = opp === 'w' ? 'b' : 'w';
+        game.isOver = true; stopTimer();
         playSound('win'); renderGameScreen();
-        endGame(winner, 'Şah Mat!', `${winner === 'w' ? game.p1Name : game.p2Name} oyunu kazandı.`);
+        showToast('Şah Mat! Tahtayı inceleyin...');
+        setTimeout(() => {
+          endGame(winner, 'Şah Mat!', `${winner === 'w' ? game.p1Name : game.p2Name} oyunu kazandı.`);
+        }, 2200);
         return;
       }
       if (isStale || hasInsufficientMaterial(game.board) || game.halfMoveClock >= 100) {
@@ -2762,6 +2886,16 @@
       }
 
       document.getElementById('online-my-username').textContent = me.username;
+      const myAv = document.getElementById('online-my-avatar-wrap');
+      if (myAv) {
+        if (me.avatarUrl) {
+          myAv.className = 'w-full h-full block';
+          myAv.innerHTML = `<img src="${me.avatarUrl}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          myAv.className = 'w-full h-full flex items-center justify-center p-1';
+          myAv.innerHTML = renderPieceSVG('k', '#fbbf24');
+        }
+      }
       document.getElementById('online-my-owner-id').textContent = me.ownerId;
       document.getElementById('online-stat-wins').textContent = me.wins || 0;
       document.getElementById('online-stat-losses').textContent = me.losses || 0;
@@ -2819,8 +2953,8 @@
           btn.className = 'w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-white/10 hover:border-amber-400/50 transition text-left';
           btn.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 p-1.5 shrink-0 relative">
-                ${renderPieceSVG('n', '#38bdf8')}
+              <div class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 ${f.avatarUrl ? 'overflow-hidden p-0' : 'p-1.5'} shrink-0 relative">
+                ${f.avatarUrl ? `<img src="${f.avatarUrl}" alt="" class="w-full h-full object-cover" />` : renderPieceSVG('n', '#38bdf8')}
                 <span title="${statusLabel}" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-900 ${dotClass}"></span>
               </div>
               <div class="min-w-0">
@@ -2975,6 +3109,10 @@
       document.getElementById('friend-action-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${fOnline ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}"></span><span>${escapeHtml(f.username)}</span><span class="text-[10px] font-medium ${fOnline ? 'text-emerald-400' : 'text-rose-400'}">${fOnline ? 'Çevrimiçi' : 'Çevrimdışı'}</span></span>`;
       document.getElementById('friend-action-owner-id').textContent = f.ownerId;
       document.getElementById('friend-action-stats').textContent = `${f.wins || 0}G • ${f.losses || 0}M • ${f.draws || 0}B`;
+      const me = getCurrentOnlineUser();
+      const h2h = (me && me.h2h && me.h2h[f.ownerId]) ? me.h2h[f.ownerId] : { w: 0, l: 0, d: 0 };
+      const h2hEl = document.getElementById('friend-action-h2h-vals');
+      if (h2hEl) h2hEl.innerHTML = `<span class="text-emerald-400">${h2h.w || 0} Galibiyet</span> • <span class="text-amber-300">${h2h.d || 0} Beraberlik</span> • <span class="text-rose-400">${h2h.l || 0} Mağlubiyet</span>`;
       updateInviteSideUI();
       document.getElementById('friend-action-modal').classList.remove('hidden');
     }
@@ -3053,6 +3191,7 @@
       if (mt) mt.setAttribute('content', t === 'light' ? '#f4f6fb' : '#0b0e14');
       const ma = document.getElementById('meta-apple-status');
       if (ma) ma.setAttribute('content', t === 'light' ? 'default' : 'black-translucent');
+      if (renderer) renderer.setClearColor(t === 'dark' ? 0x0b0e14 : 0xf2ebe0, 1);
     }
 
     function renderSettingsModalUI() {
@@ -3226,7 +3365,7 @@
         'close-about-icon': UI_ICONS.close, 'trophy-btn-icon': UI_ICONS.trophy, 'settings-btn-icon': UI_ICONS.settings,
         'swap-icon': UI_ICONS.swap, 'play-icon': UI_ICONS.play, 'online-btn-icon': UI_ICONS.globe,
         'online-back-icon': UI_ICONS.back, 'online-copy-icon': UI_ICONS.copy, 'online-plus-icon': UI_ICONS.plus,
-        'online-logout-icon': UI_ICONS.logout, 'online-settings-icon': UI_ICONS.settings, 'close-delete-account-icon': UI_ICONS.close, 'auth-modal-icon': UI_ICONS.globe, 'close-auth-icon': UI_ICONS.close,
+        'online-logout-icon': UI_ICONS.logout, 'online-settings-icon': UI_ICONS.settings, 'close-delete-account-icon': UI_ICONS.close, 'theme-sun-icon': UI_ICONS.sun, 'theme-moon-icon': UI_ICONS.moon, 'online-avatar-cam-icon': UI_ICONS.camera, 'auth-modal-icon': UI_ICONS.globe, 'close-auth-icon': UI_ICONS.close,
         'add-friend-modal-icon': UI_ICONS.userPlus, 'close-add-friend-icon': UI_ICONS.close, 'close-friend-action-icon': UI_ICONS.close,
         'settings-modal-icon': UI_ICONS.settings, 'close-settings-icon': UI_ICONS.close, 'mode-rotate-icon': UI_ICONS.rotate,
         'mode-topdown-icon': UI_ICONS.topdown, 'back-icon': UI_ICONS.back, 'ingame-settings-icon': UI_ICONS.settings,
@@ -3903,12 +4042,110 @@
 
       document.getElementById('btn-gameover-rematch').addEventListener('click', () => {
         if (game.isOnline) {
-          startNewGame(true);
-          pushMatchState({ type: 'restart' });
+          const myName = game.mySide === 'w' ? game.p1Name : game.p2Name;
+          pushMatchState({ type: 'rematch_offer', fromSide: game.mySide, fromName: myName, id: Date.now() });
+          showToast('Tekrar oyna isteği gönderildi. Rakibin onayı bekleniyor...');
         } else {
           startNewGame();
         }
       });
+
+      // Avatar upload (center-crop resize to 128x128 JPEG for fast Firestore storage)
+      const btnChangeAvatar = document.getElementById('btn-change-avatar');
+      const avatarInput = document.getElementById('online-avatar-input');
+      if (btnChangeAvatar && avatarInput) {
+        btnChangeAvatar.addEventListener('click', () => avatarInput.click());
+        avatarInput.addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              canvas.width = 128; canvas.height = 128;
+              const ctx = canvas.getContext('2d');
+              const minDim = Math.min(img.width, img.height);
+              const sx = (img.width - minDim) / 2;
+              const sy = (img.height - minDim) / 2;
+              ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 128, 128);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+              const me = getCurrentOnlineUser();
+              if (me && currentOnlineUserKey) {
+                me.avatarUrl = dataUrl;
+                fbSaveUser(currentOnlineUserKey, me);
+                saveOnlineDB('avatar_updated');
+                renderOnlineHub();
+                showToast('Profil fotoğrafınız güncellendi!');
+              }
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+          avatarInput.value = '';
+        });
+      }
+
+      // Live search suggestions inside Add Friend modal
+      const addFriendInput = document.getElementById('add-friend-input');
+      const addFriendSugg = document.getElementById('add-friend-suggestions');
+      const renderFriendSuggestions = () => {
+        if (!addFriendInput || !addFriendSugg) return;
+        const me = getCurrentOnlineUser();
+        const q = addFriendInput.value.trim().toLowerCase();
+        if (!me || q.length === 0) {
+          addFriendSugg.classList.add('hidden');
+          addFriendSugg.innerHTML = '';
+          return;
+        }
+        const matches = Object.values(onlineDB.users).filter(u => {
+          if (!u || u.ownerId === me.ownerId) return false;
+          if (q.startsWith('#')) return (u.ownerId || '').toLowerCase().includes(q);
+          return (u.username || '').toLowerCase().includes(q) || (u.ownerId || '').toLowerCase().includes(q);
+        }).slice(0, 6);
+
+        if (matches.length === 0) {
+          addFriendSugg.innerHTML = '<div class="text-xs text-slate-400 text-center py-2">Eşleşen oyuncu bulunamadı.</div>';
+          addFriendSugg.classList.remove('hidden');
+          return;
+        }
+        addFriendSugg.innerHTML = '';
+        matches.forEach(u => {
+          const isFriend = (me.friends || []).includes(u.ownerId);
+          const alreadySent = onlineDB.friendRequests.some(r => r.fromOwnerId === me.ownerId && r.toOwnerId === u.ownerId);
+          const online = isUserOnline(u);
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-900/80 border border-white/10';
+          row.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center ${u.avatarUrl ? '' : 'p-1'}">
+                ${u.avatarUrl ? `<img src="${u.avatarUrl}" alt="" class="w-full h-full object-cover" />` : renderPieceSVG('n', '#38bdf8')}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full ${online ? 'bg-emerald-400 online-dot' : 'bg-rose-500'} shrink-0"></span>
+                  <span class="text-xs font-semibold text-white truncate">${escapeHtml(u.username)}</span>
+                </div>
+                <div class="text-[10px] font-mono text-amber-300/90">${escapeHtml(u.ownerId)}</div>
+              </div>
+            </div>
+            <button type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 transition ${isFriend || alreadySent ? 'bg-slate-800 text-slate-400 cursor-default' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'}">
+              ${isFriend ? 'Arkadaş' : alreadySent ? 'Gönderildi' : 'Ekle'}
+            </button>`;
+          const addBtn = row.querySelector('button');
+          if (!isFriend && !alreadySent) {
+            addBtn.addEventListener('click', () => {
+              addFriendInput.value = u.ownerId;
+              document.getElementById('btn-send-friend-request').click();
+              renderFriendSuggestions();
+            });
+          }
+          addFriendSugg.appendChild(row);
+        });
+        addFriendSugg.classList.remove('hidden');
+      };
+      if (addFriendInput) addFriendInput.addEventListener('input', renderFriendSuggestions);
+
       document.getElementById('btn-gameover-lobby').addEventListener('click', () => {
         document.getElementById('gameover-modal').classList.add('hidden');
         document.getElementById('game-screen').classList.add('hidden');
