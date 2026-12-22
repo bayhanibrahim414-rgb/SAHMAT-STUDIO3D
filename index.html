@@ -246,6 +246,151 @@
     html.theme-light .bg-black\/80,
     html.theme-light .bg-black\/75,
     html.theme-light .bg-black\/70 { background-color: rgba(28, 25, 23, 0.45) !important; }
+
+    /* ==================== DESKTOP STUDIO LAYOUT (>= 1024px) ==================== */
+    @media (min-width: 1024px) {
+      /* Lobby: Widescreen 2-column Split Hero instead of phone vertical stack */
+      #lobby-screen {
+        padding: 2.5rem 3.5rem !important;
+        background:
+          radial-gradient(900px 520px at 18% 22%, rgba(245, 158, 11, 0.14), transparent 60%),
+          radial-gradient(760px 520px at 84% 78%, rgba(14, 165, 233, 0.10), transparent 62%);
+      }
+      html.theme-light #lobby-screen {
+        background:
+          radial-gradient(900px 520px at 18% 22%, rgba(217, 119, 6, 0.14), transparent 60%),
+          radial-gradient(760px 520px at 84% 78%, rgba(2, 132, 199, 0.08), transparent 62%);
+      }
+      #lobby-screen > div {
+        max-width: 1220px !important;
+        display: grid !important;
+        grid-template-columns: 0.95fr 1.15fr !important;
+        gap: 3rem !important;
+        align-items: center !important;
+      }
+      #lobby-screen > div > header {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 1.5rem !important;
+        padding: 2.5rem 1.5rem !important;
+        border-radius: 1.75rem !important;
+        background: rgba(15, 23, 42, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      }
+      html.theme-light #lobby-screen > div > header {
+        background: rgba(255, 252, 245, 0.78) !important;
+        border-color: rgba(120, 92, 48, 0.16) !important;
+        box-shadow: 0 20px 50px rgba(92, 68, 32, 0.10) !important;
+      }
+      #lobby-screen > div > header .logo-float {
+        width: 9rem !important;
+        height: 9rem !important;
+      }
+      #lobby-screen > div > header h1 {
+        font-size: 3rem !important;
+        line-height: 1.05 !important;
+        letter-spacing: -0.02em !important;
+      }
+      #lobby-screen > div > header p {
+        font-size: 0.95rem !important;
+        margin-top: 0.65rem !important;
+      }
+      #lobby-screen > div > section.glass-card {
+        padding: 2rem !important;
+        border-radius: 1.75rem !important;
+        gap: 1.15rem !important;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+      }
+      html.theme-light #lobby-screen > div > section.glass-card {
+        box-shadow: 0 24px 60px rgba(92, 68, 32, 0.14) !important;
+      }
+
+      /* Online Hub: Wide Desktop Workspace with 2-column friend grid */
+      #online-hub-screen > header {
+        padding: 1rem 2.5rem !important;
+      }
+      #online-hub-screen > header > div {
+        max-width: 1320px !important;
+      }
+      #online-hub-screen > main {
+        padding: 1.75rem 2.5rem !important;
+      }
+      #online-hub-screen > main > div {
+        max-width: 1320px !important;
+        gap: 1.5rem !important;
+      }
+      #online-hub-screen #online-stat-wins,
+      #online-hub-screen #online-stat-losses,
+      #online-hub-screen #online-stat-draws {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+      }
+      #online-friends-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.85rem !important;
+      }
+      #online-friends-list > div.text-center {
+        grid-column: 1 / -1 !important;
+      }
+      #online-friends-list > button {
+        padding: 1rem 1.15rem !important;
+      }
+
+      /* Game Screen: Luxury Desktop Chess Studio with floating bottom dock */
+      #game-screen > header {
+        padding: 0.65rem 2rem !important;
+      }
+      #game-screen > div.grid-cols-2 {
+        max-width: 1200px !important;
+        width: 100% !important;
+        margin: 0.5rem auto 0 auto !important;
+        padding: 0.4rem 1rem !important;
+        gap: 1.25rem !important;
+        background: transparent !important;
+        border-bottom: none !important;
+      }
+      #card-player-w, #card-player-b {
+        padding: 0.6rem 1.1rem !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      }
+      #game-screen > footer {
+        align-self: center !important;
+        margin: 0 auto 0.85rem auto !important;
+        padding: 0.5rem 0.9rem !important;
+        border-radius: 9999px !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        min-width: 480px !important;
+        max-width: 680px !important;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(14px);
+      }
+      html.theme-light #game-screen > footer {
+        border-color: rgba(120, 92, 48, 0.20) !important;
+        box-shadow: 0 12px 32px rgba(92, 68, 32, 0.16) !important;
+      }
+      #game-screen > footer button {
+        border-radius: 9999px !important;
+        padding: 0.55rem 1.25rem !important;
+      }
+
+      /* Modals: More generous width on desktop */
+      #settings-modal > div,
+      #bot-mode-modal > div,
+      #online-auth-modal > div {
+        max-width: 34rem !important;
+        padding: 1.75rem !important;
+      }
+      #piece-style-preview-modal > div {
+        max-width: 36rem !important;
+        padding: 1.75rem !important;
+      }
+      #psp-preview-box {
+        height: 15rem !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
@@ -286,6 +431,12 @@
             ŞAHMAT <span class="text-amber-400">STUDIO 3D</span>
           </h1>
           <p class="text-[11px] sm:text-xs text-slate-400 mt-1">İki Kişilik Gerçek 3D Satranç</p>
+          <div class="hidden lg:flex flex-wrap justify-center gap-2 mt-5 max-w-sm mx-auto">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 border border-amber-400/35 text-amber-300">Gerçek 3D Masa</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Canlı Online</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/15 border border-sky-400/35 text-sky-300">5 Taş Tasarımı</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-purple-500/15 border border-purple-400/35 text-purple-300">16 Dil Desteği</span>
+          </div>
         </div>
       </header>
 
