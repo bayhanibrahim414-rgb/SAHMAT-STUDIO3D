@@ -405,14 +405,12 @@
           <!-- User avatar + username + unique owner ID + '+' Add Friend button -->
           <div class="flex items-center gap-2 flex-wrap min-w-0">
             <div class="flex items-center gap-2 px-2 py-1 rounded-xl bg-slate-900/90 border border-emerald-500/30 min-w-0">
-              <div class="relative w-9 h-9 shrink-0">
-                <button id="btn-view-my-avatar" type="button" title="Profil fotoğrafını büyüt" aria-label="Profil fotoğrafını büyüt" class="w-9 h-9 rounded-full overflow-hidden border border-amber-400/60 bg-slate-800 flex items-center justify-center transition active:scale-95">
-                  <span id="online-my-avatar-wrap" class="w-full h-full flex items-center justify-center p-1"></span>
-                </button>
-                <button id="btn-change-avatar" type="button" title="Profil fotoğrafı değiştir" aria-label="Profil fotoğrafı değiştir" class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-slate-900 border border-amber-400/50 p-0.5 text-amber-300 flex items-center justify-center shadow hover:bg-slate-800 transition">
-                  <span class="w-full h-full inline-flex" id="online-avatar-cam-icon"></span>
-                </button>
-              </div>
+              <button id="btn-view-my-avatar" type="button" title="Profil fotoğrafını büyüt" aria-label="Profil fotoğrafını büyüt" class="w-9 h-9 rounded-full overflow-hidden border border-amber-400/60 bg-slate-800 shrink-0 flex items-center justify-center transition active:scale-95">
+                <span id="online-my-avatar-wrap" class="w-full h-full flex items-center justify-center p-1"></span>
+              </button>
+              <button id="btn-profile-menu" type="button" title="Profil Menüsü" aria-label="Profil Menüsü" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-slate-200 flex items-center justify-center shrink-0 transition active:scale-95">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+              </button>
               <input id="online-avatar-input" type="file" accept="image/*" class="hidden" />
               <span class="w-2 h-2 rounded-full bg-emerald-400 online-dot shrink-0"></span>
               <span id="online-my-username" class="text-xs sm:text-sm font-bold text-white truncate max-w-[100px] sm:max-w-[150px]">kullanici</span>
@@ -624,7 +622,7 @@
       <form id="online-auth-form" class="space-y-3" novalidate>
         <div class="space-y-1">
           <label for="auth-username" class="text-xs text-slate-300 block">Kullanıcı Adı</label>
-          <input id="auth-username" type="text" maxlength="20" autocomplete="username" placeholder="Kullanıcı adınız"
+          <input id="auth-username" type="text" maxlength="100" autocomplete="username" placeholder="Kullanıcı adınız veya e-posta"
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
           <div id="auth-username-hint" class="hidden text-[10px] text-slate-400">Sadece harf ve rakam kullanılabilir; sembol, boşluk ve emoji yasaktır.</div>
         </div>
@@ -644,6 +642,9 @@
 
         <button id="btn-auth-submit" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
           Giriş Yap
+        </button>
+        <button id="btn-open-forgot-login" type="button" class="w-full text-center text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4 pt-1 transition">
+          Şifremi Unuttum (E-Posta ile)
         </button>
       </form>
     </div>
@@ -832,22 +833,22 @@
           <div class="space-y-2">
             <label id="lbl-language" for="language-select" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Dil</label>
             <select id="language-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-white/15 text-sm text-white outline-none focus:border-amber-400">
-              <option value="tr">Türkçe</option>
-              <option value="en">English</option>
-              <option value="de">Deutsch</option>
-              <option value="fr">Français</option>
-              <option value="es">Español</option>
-              <option value="it">Italiano</option>
-              <option value="pt">Português</option>
-              <option value="ru">Русский</option>
-              <option value="ar">العربية</option>
-              <option value="zh">中文</option>
-              <option value="ja">日本語</option>
-              <option value="ko">한국어</option>
-              <option value="nl">Nederlands</option>
-              <option value="pl">Polski</option>
-              <option value="az">Azərbaycanca</option>
-              <option value="uk">Українська</option>
+              <option value="tr">🇹🇷 Türkçe</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="it">🇮🇹 Italiano</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="ru">🇷🇺 Русский</option>
+              <option value="ar">🇸🇦 العربية</option>
+              <option value="zh">🇨🇳 中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="nl">🇳🇱 Nederlands</option>
+              <option value="pl">🇵🇱 Polski</option>
+              <option value="az">🇦🇿 Azərbaycanca</option>
+              <option value="uk">🇺🇦 Українська</option>
             </select>
           </div>
         </div>
@@ -901,8 +902,16 @@
 
         <div class="space-y-3 pt-1 border-t border-white/10">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Taş Renkleri</label>
-            <span class="text-[11px] text-amber-300/90">İki taraf aynı rengi seçemez</span>
+            <label id="lbl-piece-styles" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Taş Görünümü (3D)</label>
+            <span id="lbl-piece-styles-hint" class="text-[11px] text-amber-300/90">Önizleyip onaylayın</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="piece-style-grid"></div>
+        </div>
+
+        <div class="space-y-3 pt-1 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <label id="lbl-piece-colors" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Taş Renkleri</label>
+            <span id="lbl-no-same-color" class="text-[11px] text-amber-300/90">İki taraf aynı rengi seçemez</span>
           </div>
 
           <div id="color-conflict-warning" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3.5 py-2">
@@ -910,25 +919,13 @@
           </div>
 
           <div class="p-3 rounded-xl bg-slate-900/75 border border-white/10 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-medium text-white">1. Oyuncu Taş Rengi</span>
-              <div class="flex items-center gap-2">
-                <span id="p1-hex-label" class="text-xs font-mono text-slate-400">#F5E6C8</span>
-                <input id="p1-color-picker" type="color" value="#f5e6c8" class="w-8 h-8 rounded-lg" />
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap" id="p1-color-presets"></div>
+            <span id="lbl-p1-color" class="text-sm font-medium text-white block">1. Oyuncu Taş Rengi</span>
+            <div class="flex items-center gap-2 flex-wrap" id="p1-color-presets"></div>
           </div>
 
           <div class="p-3 rounded-xl bg-slate-900/75 border border-white/10 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-medium text-white">2. Oyuncu Taş Rengi</span>
-              <div class="flex items-center gap-2">
-                <span id="p2-hex-label" class="text-xs font-mono text-slate-400">#1E293B</span>
-                <input id="p2-color-picker" type="color" value="#1e293b" class="w-8 h-8 rounded-lg" />
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap" id="p2-color-presets"></div>
+            <span id="lbl-p2-color" class="text-sm font-medium text-white block">2. Oyuncu Taş Rengi</span>
+            <div class="flex items-center gap-2 flex-wrap" id="p2-color-presets"></div>
           </div>
         </div>
 
@@ -1237,7 +1234,7 @@
     const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
     const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
-    let settings = { viewMode: 'rotate', boardTheme: 'walnut', p1Color: '#f5e6c8', p2Color: '#1e293b', soundEnabled: true, turnSeconds: 0, uiTheme: 'light', language: 'tr' };
+    let settings = { viewMode: 'rotate', boardTheme: 'walnut', p1Color: '#f5e6c8', p2Color: '#1e293b', soundEnabled: true, turnSeconds: 0, uiTheme: 'light', language: 'tr', pieceStyle: 'classic' };
     let playerStats = {};
     let game = {
       board: [], turn: 'w', p1Name: 'Oyuncu 1', p2Name: 'Oyuncu 2',
@@ -1290,6 +1287,32 @@
       return last > 0 && (Date.now() - last) < ONLINE_TIMEOUT_MS;
     }
 
+    function formatLastSeen(u) {
+      if (!u) return 'Son görülme: Bilinmiyor';
+      const ts = Number(u.lastSeen || u.updatedAt || 0);
+      if (isUserOnline(u)) {
+        if (!ts) return 'Şu an oyunda';
+        const dt = new Date(ts);
+        const hm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+        return `Son giriş: Bugün ${hm}`;
+      }
+      if (!ts) return 'Son görülme: Bilinmiyor';
+      const now = new Date();
+      const dt = new Date(ts);
+      const diffMs = Math.max(0, now.getTime() - ts);
+      const diffMin = Math.floor(diffMs / 60000);
+      const hm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+      if (diffMin < 1) return 'Son görülme: Az önce';
+      if (diffMin < 60) return `Son görülme: ${diffMin} dk önce`;
+      const isToday = dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() && dt.getDate() === now.getDate();
+      if (isToday) return `Son görülme: Bugün ${hm}`;
+      const yest = new Date(now); yest.setDate(now.getDate() - 1);
+      const isYesterday = dt.getFullYear() === yest.getFullYear() && dt.getMonth() === yest.getMonth() && dt.getDate() === yest.getDate();
+      if (isYesterday) return `Son görülme: Dün ${hm}`;
+      const dm = `${String(dt.getDate()).padStart(2, '0')}.${String(dt.getMonth() + 1).padStart(2, '0')}.${dt.getFullYear()}`;
+      return `Son görülme: ${dm} ${hm}`;
+    }
+
     function updateMyPresence(isOnline) {
       const key = currentOnlineUserKey;
       if (!key) return;
@@ -1317,8 +1340,23 @@
       if (!presenceRefreshIntervalId) {
         presenceRefreshIntervalId = setInterval(() => {
           if (!document.getElementById('online-hub-screen').classList.contains('hidden')) renderOnlineHub();
-          if (game.isOnline && !document.getElementById('game-screen').classList.contains('hidden')) renderHUD();
-        }, 15000);
+          if (game.isOnline && !document.getElementById('game-screen').classList.contains('hidden')) {
+            renderHUD();
+            if (!game.isOver && game.oppOwnerId) {
+              const opp = getUserByOwnerId(game.oppOwnerId);
+              if (opp && opp.lastSeen) {
+                const offlineMs = Date.now() - Number(opp.lastSeen || 0);
+                const FORFEIT_MS = 65000;
+                if (offlineMs >= FORFEIT_MS && !isUserOnline(opp)) {
+                  const winnerSide = game.mySide;
+                  const oppName = opp.username || (winnerSide === 'w' ? game.p2Name : game.p1Name);
+                  pushMatchState({ type: 'resign', winnerSide, reason: 'disconnect' });
+                  endGame(winnerSide, 'Hükmen Galibiyet', `${oppName} uzun süre çevrimdışı kaldığı için mağlup sayıldı.`);
+                }
+              }
+            }
+          }
+        }, 5000);
       }
     }
 
@@ -1326,6 +1364,27 @@
       if (presenceIntervalId) { clearInterval(presenceIntervalId); presenceIntervalId = null; }
     }
 
+    const EMAIL_MAP_KEY = 'sahmat_email_map_v1';
+    function saveUsernameEmailMap(uname, email) {
+      if (!uname || !email) return;
+      const lower = String(uname).trim().toLowerCase();
+      const cleanEmail = String(email).trim().toLowerCase();
+      try {
+        const map = JSON.parse(localStorage.getItem(EMAIL_MAP_KEY) || '{}');
+        map[lower] = cleanEmail;
+        localStorage.setItem(EMAIL_MAP_KEY, JSON.stringify(map));
+      } catch (e) {}
+      if (typeof firebaseDb !== 'undefined' && firebaseDb && firebaseAuth && firebaseAuth.currentUser) {
+        firebaseDb.collection('usernames').doc(lower).set({ email: cleanEmail, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+      }
+    }
+    function getUsernameEmailMap(uname) {
+      if (!uname) return '';
+      try {
+        const map = JSON.parse(localStorage.getItem(EMAIL_MAP_KEY) || '{}');
+        return map[String(uname).trim().toLowerCase()] || '';
+      } catch (e) { return ''; }
+    }
     function usernameToAuthEmail(username) {
       const k = username.trim().toLowerCase();
       const bytes = new TextEncoder().encode(k);
@@ -1763,6 +1822,134 @@
       try { const r = localStorage.getItem(STORAGE_SETTINGS_KEY); if (r) settings = { ...settings, ...JSON.parse(r) }; } catch (e) {}
       loadOnlineDB();
     }
+    
+    const PIECE_STYLES = [
+      { id: 'classic', name: 'Klasik Staunton', desc: 'Geleneksel ahşap siluet' },
+      { id: 'modern', name: 'Modern Minimal', desc: 'Sade ve şık metalik hatlar' },
+      { id: 'royal', name: 'Kraliyet', desc: 'Altın bilezikli uzun tasarım' },
+      { id: 'cyber', name: 'Fütüristik', desc: 'Altıgen keskin neon halka' },
+      { id: 'chibi', name: 'Kompakt', desc: 'Yumuşak ve alçak stilize' }
+    ];
+    let pendingPieceStyle = null;
+    let pspRenderer = null, pspScene = null, pspCamera = null, pspStage = null, pspRaf = null;
+    let pspDragging = false, pspLastX = 0, pspUserRotY = 0;
+
+    function disposePieceStylePreview() {
+      if (pspRaf) { cancelAnimationFrame(pspRaf); pspRaf = null; }
+      if (pspRenderer) {
+        try { pspRenderer.dispose(); } catch (e) {}
+        if (pspRenderer.domElement && pspRenderer.domElement.parentNode) {
+          pspRenderer.domElement.parentNode.removeChild(pspRenderer.domElement);
+        }
+        pspRenderer = null;
+      }
+      pspScene = null; pspCamera = null; pspStage = null;
+    }
+
+    function openPieceStylePreview(styleId) {
+      const st = PIECE_STYLES.find(s => s.id === styleId);
+      if (!st) return;
+      pendingPieceStyle = styleId;
+      const modal = document.getElementById('piece-style-preview-modal');
+      const title = document.getElementById('psp-title');
+      const desc = document.getElementById('psp-desc');
+      const box = document.getElementById('psp-preview-box');
+      if (title) title.textContent = st.name;
+      if (desc) desc.textContent = st.desc;
+      if (modal) modal.classList.remove('hidden');
+      disposePieceStylePreview();
+      if (!box || typeof THREE === 'undefined') return;
+      box.innerHTML = '';
+
+      const w = Math.max(260, box.clientWidth || 320);
+      const h = Math.max(160, box.clientHeight || 176);
+      pspScene = new THREE.Scene();
+      pspCamera = new THREE.PerspectiveCamera(34, w / h, 0.1, 50);
+      pspCamera.position.set(0, 2.35, 6.2);
+      pspCamera.lookAt(0, 0.62, 0);
+
+      pspRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      pspRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      pspRenderer.setSize(w, h);
+      pspRenderer.shadowMap.enabled = true;
+      box.appendChild(pspRenderer.domElement);
+
+      const hemi = new THREE.HemisphereLight(0xfff7ed, 0x1e293b, 0.95);
+      pspScene.add(hemi);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+      keyLight.position.set(4, 7, 5);
+      pspScene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(styleId === 'cyber' ? 0x22d3ee : 0xfde68a, 0.65);
+      rimLight.position.set(-4, 3, -4);
+      pspScene.add(rimLight);
+
+      pspStage = new THREE.Group();
+      pspScene.add(pspStage);
+
+      // Subtle glossy dark pedestal slab so silhouettes & heights stand out clearly
+      const slab = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 0.14, 1.55),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.3 })
+      );
+      slab.position.y = -0.07;
+      pspStage.add(slab);
+
+      const accentLine = new THREE.Mesh(
+        new THREE.BoxGeometry(5.64, 0.03, 1.59),
+        new THREE.MeshBasicMaterial({ color: styleId === 'cyber' ? 0x06b6d4 : (styleId === 'royal' ? 0xfbbf24 : 0x334155) })
+      );
+      accentLine.position.y = -0.01;
+      pspStage.add(accentLine);
+
+      const c1 = settings.p1Color || '#f5e6c8';
+      const c2 = settings.p2Color || '#1e293b';
+      const types = ['k', 'q', 'r', 'b', 'n', 'p'];
+      types.forEach((tp, idx) => {
+        const useColor = idx % 2 === 0 ? c1 : c2;
+        const mesh = build3DPieceMesh(tp, useColor, false, styleId);
+        const x = (idx - 2.5) * 0.92;
+        mesh.position.set(x, 0, 0);
+        if (tp === 'n') mesh.rotation.y = Math.PI / 4;
+        pspStage.add(mesh);
+      });
+
+      pspUserRotY = -0.18;
+      pspStage.rotation.y = pspUserRotY;
+      box.onpointerdown = (e) => { pspDragging = true; pspLastX = e.clientX; };
+      box.onpointermove = (e) => {
+        if (!pspDragging) return;
+        const dx = e.clientX - pspLastX;
+        pspLastX = e.clientX;
+        pspUserRotY += dx * 0.012;
+      };
+      box.onpointerup = () => { pspDragging = false; };
+      box.onpointerleave = () => { pspDragging = false; };
+
+      const animatePsp = () => {
+        if (!pspRenderer || !pspScene || !pspCamera || !pspStage) return;
+        if (!pspDragging) pspUserRotY += 0.006;
+        pspStage.rotation.y = pspUserRotY;
+        pspRenderer.render(pspScene, pspCamera);
+        pspRaf = requestAnimationFrame(animatePsp);
+      };
+      animatePsp();
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const pspModal = document.getElementById('piece-style-preview-modal');
+      const closePsp = () => { disposePieceStylePreview(); pendingPieceStyle = null; if (pspModal) pspModal.classList.add('hidden'); };
+      document.getElementById('btn-cancel-psp')?.addEventListener('click', closePsp);
+      document.getElementById('btn-cancel-psp-x')?.addEventListener('click', closePsp);
+      document.getElementById('btn-confirm-psp')?.addEventListener('click', () => {
+        if (pendingPieceStyle) {
+          settings.pieceStyle = pendingPieceStyle;
+          renderSettingsModalUI();
+          if (piecesGroup) renderGameScreen();
+          showToast('Taş görünümü seçildi. Kalıcı olması için Kaydet ve Kapat butonuna basın.');
+        }
+        closePsp();
+      });
+    });
+
     function saveSettings() { try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
 
     const I18N = {
@@ -1905,6 +2092,44 @@
         else if (b.dataset.side === 'b') b.textContent = ex.black;
         else if (b.dataset.side === 'random') b.textContent = ex.random;
       });
+      setText('lbl-piece-colors', ex.pieceCols);
+      setText('lbl-no-same-color', ex.noSame);
+      setText('lbl-p1-color', ex.p1Col);
+      setText('lbl-p2-color', ex.p2Col);
+      const bmLab = document.querySelector('#board-theme-grid')?.parentElement?.querySelector('label');
+      if (bmLab) bmLab.textContent = ex.boardMat;
+      const cmLab = document.querySelector('.view-mode-btn')?.parentElement?.parentElement?.querySelector('label');
+      if (cmLab) cmLab.textContent = ex.camMode;
+      const PM_I18N = {
+        tr: { photo:'Profil Fotoğrafı Değiştir', uname:'Kullanıcı Adı Değiştir', pass:'Şifre Değiştir', mail:'Kurtarma E-Posta Adresi', forgot:'Şifremi Unuttum (E-Posta ile)', fpTitle:'Şifremi Unuttum', sendReset:'Sıfırlama Bağlantısı Gönder' },
+        en: { photo:'Change Profile Photo', uname:'Change Username', pass:'Change Password', mail:'Recovery Email Address', forgot:'Forgot Password (via Email)', fpTitle:'Forgot Password', sendReset:'Send Reset Link' },
+        de: { photo:'Profilfoto ändern', uname:'Benutzername ändern', pass:'Passwort ändern', mail:'Wiederherstellungs-E-Mail', forgot:'Passwort vergessen (per E-Mail)', fpTitle:'Passwort vergessen', sendReset:'Reset-Link senden' },
+        fr: { photo:'Changer la photo', uname:"Changer le nom d'utilisateur", pass:'Changer le mot de passe', mail:'E-mail de récupération', forgot:'Mot de passe oublié (e-mail)', fpTitle:'Mot de passe oublié', sendReset:'Envoyer le lien' },
+        es: { photo:'Cambiar foto', uname:'Cambiar usuario', pass:'Cambiar contraseña', mail:'Correo de recuperación', forgot:'Olvidé mi contraseña (correo)', fpTitle:'Olvidé mi contraseña', sendReset:'Enviar enlace' },
+        it: { photo:'Cambia foto profilo', uname:'Cambia nome utente', pass:'Cambia password', mail:'Email di recupero', forgot:'Password dimenticata (email)', fpTitle:'Password dimenticata', sendReset:'Invia link' },
+        pt: { photo:'Alterar foto', uname:'Alterar usuário', pass:'Alterar senha', mail:'E-mail de recuperação', forgot:'Esqueci a senha (e-mail)', fpTitle:'Esqueci a senha', sendReset:'Enviar link' },
+        ru: { photo:'Сменить фото', uname:'Сменить имя', pass:'Сменить пароль', mail:'Резервная эл. почта', forgot:'Забыли пароль? (Email)', fpTitle:'Забыли пароль?', sendReset:'Отправить ссылку' },
+        ar: { photo:'تغيير الصورة الشخصية', uname:'تغيير اسم المستخدم', pass:'تغيير كلمة المرور', mail:'بريد الاسترداد الإلكتروني', forgot:'نسيت كلمة المرور (بريد)', fpTitle:'نسيت كلمة المرور', sendReset:'إرسال رابط إعادة التعيين' },
+        zh: { photo:'更换头像', uname:'修改用户名', pass:'修改密码', mail:'恢复邮箱', forgot:'忘记密码（邮箱）', fpTitle:'忘记密码', sendReset:'发送重置链接' },
+        ja: { photo:'プロフィール写真を変更', uname:'ユーザー名を変更', pass:'パスワードを変更', mail:'復旧用メール', forgot:'パスワードをお忘れですか', fpTitle:'パスワード再設定', sendReset:'リセットリンクを送信' },
+        ko: { photo:'프로필 사진 변경', uname:'사용자 이름 변경', pass:'비밀번호 변경', mail:'복구 이메일', forgot:'비밀번호 찾기 (이메일)', fpTitle:'비밀번호 찾기', sendReset:'재설정 링크 보내기' },
+        nl: { photo:'Profielfoto wijzigen', uname:'Gebruikersnaam wijzigen', pass:'Wachtwoord wijzigen', mail:'Herstel-e-mailadres', forgot:'Wachtwoord vergeten (e-mail)', fpTitle:'Wachtwoord vergeten', sendReset:'Resetlink verzenden' },
+        pl: { photo:'Zmień zdjęcie', uname:'Zmień nazwę', pass:'Zmień hasło', mail:'E-mail odzyskiwania', forgot:'Nie pamiętasz hasła? (e-mail)', fpTitle:'Nie pamiętasz hasła?', sendReset:'Wyślij link' },
+        az: { photo:'Profil Şəklini Dəyiş', uname:'İstifadəçi Adını Dəyiş', pass:'Şifrəni Dəyiş', mail:'Bərpa E-Poçt Ünvanı', forgot:'Şifrəni Unutdum (E-Poçt ilə)', fpTitle:'Şifrəni Unutdum', sendReset:'Sıfırlama Bağlantısı Göndər' },
+        uk: { photo:'Змінити фото', uname:"Змінити ім'я", pass:'Змінити пароль', mail:'Резервна е-пошта', forgot:'Забули пароль? (Email)', fpTitle:'Забули пароль?', sendReset:'Надіслати посилання' }
+      };
+      const pm = PM_I18N[lang] || PM_I18N.tr;
+      setText('pm-lbl-photo', pm.photo);
+      setText('pm-lbl-username', pm.uname);
+      setText('pm-lbl-password', pm.pass);
+      setText('pm-lbl-phone', pm.mail);
+      setText('rp-title', pm.mail);
+      setText('cu-title', pm.uname);
+      setText('cp-title', pm.pass);
+      setText('btn-open-forgot-login', pm.forgot);
+      setText('btn-open-forgot-ingame', pm.forgot);
+      setText('fp-title', pm.fpTitle);
+      setText('btn-fp-send-email', pm.sendReset);
     }
 
     function saveStats() { try { localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(playerStats)); } catch (e) {} }
@@ -2121,7 +2346,7 @@
       return mesh;
     }
 
-    function build3DPieceMesh(type, colorHex, isTopDown = false) {
+    function build3DPieceMesh(type, colorHex, isTopDown = false, overrideStyle = null) {
       const group = new THREE.Group();
       const lum = getLuminance(colorHex);
       const mat = new THREE.MeshStandardMaterial({
@@ -2131,8 +2356,10 @@
       });
       const outlineHex = lum > 0.45 ? adjustColor(colorHex, -140) : adjustColor(colorHex, 130);
       const outlineMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(outlineHex) });
+      const pStyle = overrideStyle || settings.pieceStyle || 'classic';
+      const segs = pStyle === 'cyber' ? 6 : (pStyle === 'modern' ? 20 : 32);
       const lathe = (pts) => {
-        const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 32), mat);
+        const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), segs), mat);
         m.castShadow = true; m.receiveShadow = true; return m;
       };
 
@@ -2177,6 +2404,30 @@
         const hm = new THREE.Mesh(eg, mat); hm.rotation.y = Math.PI / 2; hm.castShadow = true; hm.receiveShadow = true;
         group.add(hm);
       }
+      if (pStyle === 'royal') {
+        const goldRing = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.035, 10, 32), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.72, roughness: 0.24 }));
+        goldRing.rotation.x = Math.PI / 2;
+        goldRing.position.y = 0.18;
+        group.add(goldRing);
+        const topBand = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.026, 8, 28), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.72, roughness: 0.24 }));
+        topBand.rotation.x = Math.PI / 2;
+        topBand.position.y = type === 'k' ? 1.10 : type === 'q' ? 1.02 : 0.72;
+        group.add(topBand);
+        group.scale.set(1.02, 1.14, 1.02);
+      } else if (pStyle === 'modern') {
+        mat.roughness = 0.18;
+        mat.metalness = 0.35;
+        group.scale.set(0.92, 1.06, 0.92);
+      } else if (pStyle === 'cyber') {
+        mat.roughness = 0.22;
+        mat.metalness = 0.65;
+        const neonRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.026, 6, 6), new THREE.MeshBasicMaterial({ color: lum > 0.45 ? 0x06b6d4 : 0xf43f5e }));
+        neonRing.rotation.x = Math.PI / 2;
+        neonRing.position.y = 0.06;
+        group.add(neonRing);
+      } else if (pStyle === 'chibi') {
+        group.scale.set(1.12, 0.76, 1.12);
+      }
       if (isTopDown) {
         const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.032, 8, 36), outlineMat);
         baseRing.rotation.x = Math.PI / 2;
@@ -2189,7 +2440,7 @@
         topRing.rotation.x = Math.PI / 2;
         topRing.position.y = collarY;
         group.add(topRing);
-        group.scale.set(1.12, 1.12, 1.12);
+        group.scale.multiplyScalar(1.12);
       }
       return group;
     }
@@ -3365,8 +3616,9 @@
         friends.forEach(f => {
           const online = isUserOnline(f);
           const dotClass = online ? 'bg-emerald-400 online-dot' : 'bg-rose-500';
-          const statusLabel = online ? 'Çevrimiçi' : 'Çevrimdışı';
+          const statusLabel = online ? t('onlineLabel') : t('offlineLabel');
           const statusColor = online ? 'text-emerald-400' : 'text-rose-400';
+          const lastSeenLabel = formatLastSeen(f);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-white/10 hover:border-amber-400/50 transition text-left';
@@ -3382,6 +3634,7 @@
                   <span class="text-sm font-semibold text-white truncate">${escapeHtml(f.username)}</span>
                   <span class="text-[10px] font-medium ${statusColor} shrink-0">${statusLabel}</span>
                 </div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(lastSeenLabel)}</div>
                 <div class="text-[11px] font-mono text-amber-300/90">${escapeHtml(f.ownerId)}</div>
               </div>
             </div>
@@ -3535,7 +3788,7 @@
           favWrap.innerHTML = renderPieceSVG('k', '#fbbf24');
         }
       }
-      document.getElementById('friend-action-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${fOnline ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}"></span><span>${escapeHtml(f.username)}</span><span class="text-[10px] font-medium ${fOnline ? 'text-emerald-400' : 'text-rose-400'}">${fOnline ? t('onlineLabel') : t('offlineLabel')}</span></span>`;
+      document.getElementById('friend-action-name').innerHTML = `<div class="flex flex-col"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${fOnline ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}"></span><span>${escapeHtml(f.username)}</span><span class="text-[10px] font-medium ${fOnline ? 'text-emerald-400' : 'text-rose-400'}">${fOnline ? t('onlineLabel') : t('offlineLabel')}</span></span><span class="text-[10px] font-normal text-slate-400 mt-0.5">${escapeHtml(formatLastSeen(f))}</span></div>`;
       document.getElementById('friend-action-owner-id').textContent = f.ownerId;
       document.getElementById('friend-action-stats').textContent = `${f.wins || 0}G • ${f.losses || 0}M • ${f.draws || 0}B`;
       const me = getCurrentOnlineUser();
@@ -3639,10 +3892,19 @@
       document.getElementById('timer-select').value = String(settings.turnSeconds);
       document.getElementById('sound-modal-label').textContent = settings.soundEnabled ? 'Açık' : 'Kapalı';
       document.getElementById('sound-modal-icon').innerHTML = settings.soundEnabled ? UI_ICONS.soundOn : UI_ICONS.soundOff;
-      document.getElementById('p1-color-picker').value = settings.p1Color;
-      document.getElementById('p2-color-picker').value = settings.p2Color;
-      document.getElementById('p1-hex-label').textContent = settings.p1Color.toUpperCase();
-      document.getElementById('p2-hex-label').textContent = settings.p2Color.toUpperCase();
+      const psGrid = document.getElementById('piece-style-grid');
+      if (psGrid && typeof PIECE_STYLES !== 'undefined') {
+        psGrid.innerHTML = PIECE_STYLES.map(st => {
+          const active = (settings.pieceStyle || 'classic') === st.id;
+          return `<button type="button" data-piece-style="${st.id}" class="piece-style-btn p-2.5 rounded-xl border text-left transition ${active ? 'border-amber-400 bg-amber-500/15' : 'border-white/10 bg-slate-900/75 hover:border-amber-400/40'}">
+            <div class="text-xs font-bold ${active ? 'text-amber-200' : 'text-white'}">${st.name}</div>
+            <div class="text-[10px] text-slate-400 truncate">${st.desc}</div>
+          </button>`;
+        }).join('');
+        psGrid.querySelectorAll('.piece-style-btn').forEach(btn => {
+          btn.addEventListener('click', () => openPieceStylePreview(btn.dataset.pieceStyle));
+        });
+      }
 
       const btGrid = document.getElementById('board-theme-grid');
       btGrid.innerHTML = '';
@@ -3879,7 +4141,7 @@
 
       document.getElementById('auth-username').addEventListener('input', (e) => {
         if (authMode === 'register') {
-          const cleaned = e.target.value.replace(/[^a-zA-Z0-9çÇğĞıİöÖşŞüÜ]/g, '');
+          const cleaned = e.target.value.replace(/[^a-zA-Z0-9çÇğĞıİöÖşŞüÜ]/g, '').slice(0, 20);
           if (e.target.value !== cleaned) e.target.value = cleaned;
         }
       });
@@ -3943,6 +4205,7 @@
               const newUser = {
                 uid: cred.user.uid,
                 username,
+                usernameLower: username.toLowerCase(),
                 ownerId,
                 wins: 0, losses: 0, draws: 0,
                 friends: [],
@@ -3957,29 +4220,123 @@
               showToast(`Hoş geldiniz ${username}! Kimliğiniz: ${ownerId}`);
               openOnlineHub();
             } else {
-              await firebaseAuth.signInWithEmailAndPassword(authEmail, password);
-              startFirestoreListeners();
-              if (firebaseDb) {
-                const doc = await firebaseDb.collection('users').doc(key).get();
-                if (doc.exists) {
-                  onlineDB.users[key] = doc.data();
-                  cacheOnlineDBLocal();
-                } else {
-                  const ownerId = generateUniqueOwnerId();
-                  const fallbackUser = {
-                    uid: firebaseAuth.currentUser.uid,
-                    username,
-                    ownerId,
-                    wins: 0, losses: 0, draws: 0,
-                    friends: [],
-                    updatedAt: Date.now()
-                  };
-                  await firebaseDb.collection('users').doc(key).set(fallbackUser);
-                  onlineDB.users[key] = fallbackUser;
+              const isEmailLogin = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username);
+              const emailCandidates = [];
+              let matchedLocalKey = null;
+              if (isEmailLogin) {
+                emailCandidates.push(username.toLowerCase());
+              } else {
+                const lower = username.toLowerCase();
+                const cachedMappedEmail = getUsernameEmailMap(lower);
+                if (cachedMappedEmail) emailCandidates.push(cachedMappedEmail);
+                for (const [uk, uObj] of Object.entries(onlineDB.users || {})) {
+                  if (!uObj) continue;
+                  if (uk === lower || (uObj.username || '').toLowerCase() === lower || (uObj.usernameLower || '') === lower) {
+                    matchedLocalKey = uk;
+                    if (uObj.recoveryEmail) emailCandidates.push(String(uObj.recoveryEmail).trim().toLowerCase());
+                    emailCandidates.push(usernameToAuthEmail(uk));
+                    break;
+                  }
+                }
+                let lookupPermDenied = false;
+                if (firebaseDb) {
+                  try {
+                    const mapDoc = await firebaseDb.collection('usernames').doc(lower).get();
+                    if (mapDoc.exists && mapDoc.data() && mapDoc.data().email) {
+                      emailCandidates.unshift(String(mapDoc.data().email).trim().toLowerCase());
+                    }
+                  } catch (me) {
+                    if (me && me.code === 'permission-denied') lookupPermDenied = true;
+                  }
+                  try {
+                    const directDoc = await firebaseDb.collection('users').doc(lower).get();
+                    if (directDoc.exists) {
+                      const dData = directDoc.data();
+                      matchedLocalKey = matchedLocalKey || directDoc.id;
+                      if (dData && dData.recoveryEmail) emailCandidates.push(String(dData.recoveryEmail).trim().toLowerCase());
+                      emailCandidates.push(usernameToAuthEmail(directDoc.id));
+                    }
+                  } catch (de) {}
+                  try {
+                    const qSnap = await firebaseDb.collection('users').where('username', '==', username).limit(1).get();
+                    if (!qSnap.empty) {
+                      const qDoc = qSnap.docs[0];
+                      const qData = qDoc.data();
+                      matchedLocalKey = matchedLocalKey || qDoc.id;
+                      if (qData && qData.recoveryEmail) emailCandidates.push(String(qData.recoveryEmail).trim().toLowerCase());
+                      emailCandidates.push(usernameToAuthEmail(qDoc.id));
+                    }
+                  } catch (qe) {}
+                  try {
+                    const qLower = await firebaseDb.collection('users').where('usernameLower', '==', lower).limit(1).get();
+                    if (!qLower.empty) {
+                      const qDoc = qLower.docs[0];
+                      const qData = qDoc.data();
+                      matchedLocalKey = matchedLocalKey || qDoc.id;
+                      if (qData && qData.recoveryEmail) emailCandidates.push(String(qData.recoveryEmail).trim().toLowerCase());
+                      emailCandidates.push(usernameToAuthEmail(qDoc.id));
+                    }
+                  } catch (qle) {}
+                }
+                emailCandidates.push(authEmail);
+              }
+              const uniqueEmails = [...new Set(emailCandidates.filter(Boolean))];
+              let signedIn = false;
+              let lastAuthErr = null;
+              for (const cand of uniqueEmails) {
+                try {
+                  await firebaseAuth.signInWithEmailAndPassword(cand, password);
+                  signedIn = true;
+                  break;
+                } catch (ae) {
+                  lastAuthErr = ae;
+                  const ac = (ae && ae.code) || '';
+                  if (ac === 'auth/too-many-requests' || ac === 'auth/network-request-failed') break;
                 }
               }
-              setOnlineSession(key);
-              const u = onlineDB.users[key];
+              if (!signedIn) {
+                const errToThrow = lastAuthErr || new Error('auth/invalid-credential');
+                if (typeof lookupPermDenied !== 'undefined' && lookupPermDenied && uniqueEmails.length === 1 && uniqueEmails[0].endsWith('@sahmatstudio3d.app')) {
+                  errToThrow._usernameLookupBlocked = true;
+                }
+                throw errToThrow;
+              }
+              startFirestoreListeners();
+              let resolvedKey = matchedLocalKey || key;
+              if (firebaseDb && firebaseAuth.currentUser) {
+                const uid = firebaseAuth.currentUser.uid;
+                const uidSnap = await firebaseDb.collection('users').where('uid', '==', uid).limit(1).get();
+                if (!uidSnap.empty) {
+                  const foundDoc = uidSnap.docs[0];
+                  resolvedKey = foundDoc.id;
+                  onlineDB.users[resolvedKey] = foundDoc.data();
+                  cacheOnlineDBLocal();
+                } else {
+                  const doc = await firebaseDb.collection('users').doc(resolvedKey).get();
+                  if (doc.exists) {
+                    onlineDB.users[resolvedKey] = doc.data();
+                    cacheOnlineDBLocal();
+                  } else {
+                    const ownerId = generateUniqueOwnerId();
+                    const fallbackUser = {
+                      uid,
+                      username: isEmailLogin ? username.split('@')[0].slice(0, 20) : username,
+                      ownerId,
+                      wins: 0, losses: 0, draws: 0,
+                      friends: [],
+                      updatedAt: Date.now()
+                    };
+                    await firebaseDb.collection('users').doc(resolvedKey).set(fallbackUser);
+                    onlineDB.users[resolvedKey] = fallbackUser;
+                  }
+                }
+              }
+              setOnlineSession(resolvedKey);
+              const u = onlineDB.users[resolvedKey];
+              if (firebaseAuth.currentUser && firebaseAuth.currentUser.email && !firebaseAuth.currentUser.email.endsWith('@sahmatstudio3d.app')) {
+                saveUsernameEmailMap(resolvedKey, firebaseAuth.currentUser.email);
+                if (u && u.username) saveUsernameEmailMap(u.username, firebaseAuth.currentUser.email);
+              }
               showToast(`Tekrar hoş geldiniz ${u ? u.username : username}!`);
               openOnlineHub();
             }
@@ -3989,6 +4346,8 @@
               errEl.textContent = 'Bu kullanıcı adı zaten kayıtlı! Aynı kullanıcı adıyla tekrar kayıt olunamaz.';
             } else if (code === 'auth/weak-password') {
               errEl.textContent = 'Şifre en az 8 karakter olmalıdır.';
+            } else if (err && err._usernameLookupBlocked) {
+              errEl.textContent = 'Kullanıcı adı ile giriş için Firebase Rules içinde usernames koleksiyonuna okuma izni (allow read: if true;) eklenmelidir.';
             } else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
               errEl.textContent = 'Kullanıcı adı veya şifre hatalı.';
             } else if (code === 'auth/too-many-requests') {
@@ -4369,17 +4728,7 @@
         });
       });
 
-      const handleColorInput = (selfKey, otherKey, pickerEl) => {
-        const val = pickerEl.value;
-        if (colorsTooClose(val, settings[otherKey])) {
-          document.getElementById('color-conflict-warning').classList.remove('hidden'); pickerEl.value = settings[selfKey]; return;
-        }
-        document.getElementById('color-conflict-warning').classList.add('hidden');
-        settings[selfKey] = val; renderSettingsModalUI();
-        if (piecesGroup) renderGameScreen();
-      };
-      document.getElementById('p1-color-picker').addEventListener('input', e => handleColorInput('p1Color', 'p2Color', e.target));
-      document.getElementById('p2-color-picker').addEventListener('input', e => handleColorInput('p2Color', 'p1Color', e.target));
+      // Custom color pickers removed (preset swatches only).
 
       document.getElementById('timer-select').addEventListener('change', e => {
         settings.turnSeconds = parseInt(e.target.value, 10) || 0;
@@ -4390,7 +4739,7 @@
       });
 
       document.getElementById('btn-reset-settings').addEventListener('click', () => {
-        settings = { viewMode: 'rotate', boardTheme: 'walnut', p1Color: '#f5e6c8', p2Color: '#1e293b', soundEnabled: true, turnSeconds: 0, uiTheme: 'light', language: 'tr' };
+        settings = { viewMode: 'rotate', boardTheme: 'walnut', p1Color: '#f5e6c8', p2Color: '#1e293b', soundEnabled: true, turnSeconds: 0, uiTheme: 'light', language: 'tr', pieceStyle: 'classic' };
         applyUiTheme(); applyLanguage(); renderSettingsModalUI();
       });
 
@@ -4606,7 +4955,6 @@
       }
 
       // Avatar upload with interactive crop & zoom preview modal
-      const btnChangeAvatar = document.getElementById('btn-change-avatar');
       const avatarInput = document.getElementById('online-avatar-input');
       const cropModal = document.getElementById('avatar-crop-modal');
       const cropCanvas = document.getElementById('avatar-crop-canvas');
@@ -4696,8 +5044,301 @@
           closeCropModal();
         });
       }
-      if (btnChangeAvatar && avatarInput) {
-        btnChangeAvatar.addEventListener('click', (ev) => { ev.stopPropagation(); avatarInput.click(); });
+      if (avatarInput) {
+        const btnPm = document.getElementById('btn-profile-menu');
+        const pmModal = document.getElementById('profile-menu-modal');
+        const closePm = () => pmModal && pmModal.classList.add('hidden');
+        if (btnPm && pmModal) btnPm.addEventListener('click', () => pmModal.classList.remove('hidden'));
+        const btnClosePm = document.getElementById('btn-close-profile-menu');
+        if (btnClosePm) btnClosePm.addEventListener('click', closePm);
+        if (pmModal) pmModal.addEventListener('click', (e) => { if (e.target === pmModal) closePm(); });
+
+        const pmPhoto = document.getElementById('pm-change-photo');
+        if (pmPhoto) pmPhoto.addEventListener('click', () => { closePm(); avatarInput.click(); });
+
+        // Change Username (once per 30 days)
+        const cuModal = document.getElementById('change-username-modal');
+        const cuInput = document.getElementById('cu-input');
+        const cuErr = document.getElementById('cu-error');
+        const cuNote = document.getElementById('cu-limit-note');
+        const btnSaveCu = document.getElementById('btn-save-cu');
+        const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+        const closeCu = () => cuModal && cuModal.classList.add('hidden');
+        document.getElementById('pm-change-username')?.addEventListener('click', () => {
+          closePm();
+          const me = getCurrentOnlineUser();
+          if (!me || !cuModal) return;
+          cuErr.classList.add('hidden');
+          cuInput.value = me.username || '';
+          const elapsed = Date.now() - Number(me.lastUsernameChange || 0);
+          const locked = me.lastUsernameChange && elapsed < MONTH_MS;
+          if (locked) {
+            const daysLeft = Math.ceil((MONTH_MS - elapsed) / (24 * 60 * 60 * 1000));
+            cuNote.textContent = `Bir sonraki değişiklik için ${daysLeft} gün beklemelisiniz.`;
+            btnSaveCu.disabled = true;
+            btnSaveCu.classList.add('opacity-50', 'cursor-not-allowed');
+          } else {
+            cuNote.textContent = 'Kullanıcı adı ayda 1 kez değiştirilebilir.';
+            btnSaveCu.disabled = false;
+            btnSaveCu.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+          cuModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-cu')?.addEventListener('click', closeCu);
+        document.getElementById('btn-cancel-cu')?.addEventListener('click', closeCu);
+        btnSaveCu?.addEventListener('click', () => {
+          const me = getCurrentOnlineUser();
+          if (!me || !currentOnlineUserKey) return;
+          const nextName = (cuInput.value || '').trim();
+          if (!/^[a-zA-Z0-9çğıöşüÇĞİÖŞÜ]{3,20}$/.test(nextName)) {
+            cuErr.textContent = '3-20 karakter, sadece harf ve rakam girin.';
+            cuErr.classList.remove('hidden'); return;
+          }
+          const taken = Object.values(onlineDB.users || {}).some(u => u && u.ownerId !== me.ownerId && (u.username || '').toLowerCase() === nextName.toLowerCase());
+          if (taken) {
+            cuErr.textContent = 'Bu kullanıcı adı zaten kullanılıyor.';
+            cuErr.classList.remove('hidden'); return;
+          }
+          me.username = nextName;
+          me.usernameLower = nextName.toLowerCase();
+          if (me.recoveryEmail) saveUsernameEmailMap(nextName, me.recoveryEmail);
+          me.lastUsernameChange = Date.now();
+          fbSaveUser(currentOnlineUserKey, me);
+          saveOnlineDB('username_updated');
+          renderOnlineHub();
+          showToast('Kullanıcı adınız güncellendi!');
+          closeCu();
+        });
+
+        // Change Password
+        const cpModal = document.getElementById('change-password-modal');
+        const cpCur = document.getElementById('cp-current');
+        const cpNew = document.getElementById('cp-new');
+        const cpConf = document.getElementById('cp-confirm');
+        const cpErr = document.getElementById('cp-error');
+        const closeCp = () => cpModal && cpModal.classList.add('hidden');
+        document.getElementById('pm-change-password')?.addEventListener('click', () => {
+          closePm();
+          if (!cpModal) return;
+          cpCur.value = ''; cpNew.value = ''; cpConf.value = '';
+          cpErr.classList.add('hidden');
+          cpModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-cp')?.addEventListener('click', closeCp);
+        document.getElementById('btn-cancel-cp')?.addEventListener('click', closeCp);
+        document.getElementById('btn-save-cp')?.addEventListener('click', async () => {
+          cpErr.classList.add('hidden');
+          const curP = cpCur.value || '', newP = cpNew.value || '', confP = cpConf.value || '';
+          if (!curP || newP.length < 8 || !/[A-ZÇĞİÖŞÜ]/.test(newP) || !/[0-9]/.test(newP)) {
+            cpErr.textContent = 'Şifre en az 8 karakter, 1 büyük harf ve 1 rakam içermeli.';
+            cpErr.classList.remove('hidden'); return;
+          }
+          if (newP !== confP) {
+            cpErr.textContent = 'Yeni şifreler eşleşmiyor.';
+            cpErr.classList.remove('hidden'); return;
+          }
+          try {
+            const fbUser = firebaseAuth && firebaseAuth.currentUser;
+            if (!fbUser || !fbUser.email) throw new Error('Oturum bulunamadı.');
+            const cred = firebase.auth.EmailAuthProvider.credential(fbUser.email, curP);
+            await fbUser.reauthenticateWithCredential(cred);
+            await fbUser.updatePassword(newP);
+            showToast('Şifreniz başarıyla değiştirildi!');
+            closeCp();
+          } catch (err) {
+            cpErr.textContent = 'Mevcut şifre hatalı veya işlem başarısız.';
+            cpErr.classList.remove('hidden');
+          }
+        });
+
+        // Recovery Email Address
+        const rpModal = document.getElementById('recovery-phone-modal');
+        const rpInput = document.getElementById('rp-input');
+        const rpPassInput = document.getElementById('rp-pass-input');
+        const rpErr = document.getElementById('rp-error');
+        const rpOk = document.getElementById('rp-success');
+        const rpDisp = document.getElementById('rp-current-display');
+        const isValidEmail = (em) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(em || '').trim());
+        const closeRp = () => rpModal && rpModal.classList.add('hidden');
+        document.getElementById('pm-recovery-phone')?.addEventListener('click', () => {
+          closePm();
+          const me = getCurrentOnlineUser();
+          if (!me || !rpModal) return;
+          rpErr.classList.add('hidden');
+          rpOk.classList.add('hidden');
+          rpInput.value = me.recoveryEmail || '';
+          if (rpPassInput) rpPassInput.value = '';
+          const fbEmail = firebaseAuth && firebaseAuth.currentUser ? (firebaseAuth.currentUser.email || '') : '';
+          const activeLabel = me.recoveryEmail
+            ? `Kayıtlı e-posta: ${me.recoveryEmail}`
+            : (fbEmail && !fbEmail.endsWith('@sahmatstudio3d.app') ? `Kayıtlı e-posta: ${fbEmail}` : 'Kayıtlı e-posta yok');
+          rpDisp.textContent = activeLabel;
+          rpModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-rp')?.addEventListener('click', closeRp);
+        document.getElementById('btn-cancel-rp')?.addEventListener('click', closeRp);
+        document.getElementById('btn-save-rp')?.addEventListener('click', async () => {
+          const me = getCurrentOnlineUser();
+          if (!me || !currentOnlineUserKey) return;
+          rpErr.classList.add('hidden');
+          rpOk.classList.add('hidden');
+          const email = (rpInput.value || '').trim().toLowerCase();
+          const curPass = (rpPassInput && rpPassInput.value) || '';
+          if (!isValidEmail(email)) {
+            rpErr.textContent = 'Lütfen geçerli bir e-posta adresi girin.';
+            rpErr.classList.remove('hidden'); return;
+          }
+          if (!curPass) {
+            rpErr.textContent = 'E-posta adresini doğrulamak için mevcut şifrenizi girin.';
+            rpErr.classList.remove('hidden'); return;
+          }
+          try {
+            const fbUser = firebaseAuth && firebaseAuth.currentUser;
+            if (fbUser && typeof firebase !== 'undefined' && firebase.auth.EmailAuthProvider) {
+              const cred = firebase.auth.EmailAuthProvider.credential(fbUser.email, curPass);
+              await fbUser.reauthenticateWithCredential(cred);
+              if (fbUser.email !== email) {
+                if (typeof fbUser.verifyBeforeUpdateEmail === 'function') {
+                  await fbUser.verifyBeforeUpdateEmail(email);
+                } else {
+                  await fbUser.updateEmail(email);
+                }
+              }
+            }
+            me.recoveryEmail = email;
+            me.usernameLower = (me.username || currentOnlineUserKey || '').toLowerCase();
+            saveUsernameEmailMap(currentOnlineUserKey, email);
+            saveUsernameEmailMap(me.username, email);
+            fbSaveUser(currentOnlineUserKey, me);
+            saveOnlineDB('email_updated');
+            rpDisp.textContent = `Kayıtlı e-posta: ${email}`;
+            rpOk.textContent = 'E-posta adresinize doğrulama bağlantısı gönderildi. Gelen kutunuzu (ve spam klasörünü) kontrol edip onaylayın.';
+            rpOk.classList.remove('hidden');
+            showToast('Kurtarma e-posta adresi kaydedildi!');
+          } catch (err) {
+            const code = (err && err.code) || '';
+            if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+              rpErr.textContent = 'Mevcut şifreniz hatalı.';
+            } else if (code === 'auth/email-already-in-use') {
+              rpErr.textContent = 'Bu e-posta adresi başka bir hesapta kullanılıyor.';
+            } else if (code === 'auth/invalid-email') {
+              rpErr.textContent = 'Geçersiz e-posta adresi.';
+            } else {
+              rpErr.textContent = 'E-posta doğrulanamadı. Lütfen bilgilerinizi kontrol edip tekrar deneyin.';
+            }
+            rpErr.classList.remove('hidden');
+          }
+        });
+
+        // ==================== FORGOT PASSWORD (FIREBASE EMAIL RESET) ====================
+        const fpModal = document.getElementById('forgot-password-modal');
+        const fpEmailInput = document.getElementById('fp-email-input');
+        const fpEmailInfo = document.getElementById('fp-email-info');
+        const fpErr = document.getElementById('fp-error');
+        const fpOk = document.getElementById('fp-success');
+        let fpInGameMode = false;
+
+        const showFpErr = (msg) => {
+          if (!fpErr) return;
+          if (fpOk) fpOk.classList.add('hidden');
+          fpErr.textContent = msg;
+          fpErr.classList.remove('hidden');
+        };
+        const maskEmail = (em) => {
+          const s = String(em || '');
+          const parts = s.split('@');
+          if (parts.length !== 2) return '***';
+          const name = parts[0];
+          const vis = name.length <= 2 ? name[0] || '*' : name.slice(0, 2);
+          return `${vis}***@${parts[1]}`;
+        };
+        const openForgotModal = (inGame) => {
+          fpInGameMode = !!inGame;
+          fpErr.classList.add('hidden');
+          if (fpOk) fpOk.classList.add('hidden');
+          if (fpInGameMode) {
+            const me = getCurrentOnlineUser();
+            const fbEmail = firebaseAuth && firebaseAuth.currentUser ? (firebaseAuth.currentUser.email || '') : '';
+            const savedEmail = (me && me.recoveryEmail) || (fbEmail && !fbEmail.endsWith('@sahmatstudio3d.app') ? fbEmail : '');
+            if (fpEmailInput) {
+              fpEmailInput.value = savedEmail;
+              fpEmailInput.classList.toggle('hidden', !!savedEmail);
+            }
+            fpEmailInfo.textContent = savedEmail
+              ? `Kayıtlı e-posta adresinize (${maskEmail(savedEmail)}) şifre sıfırlama bağlantısı gönderilecek.`
+              : 'Hesabınızda kayıtlı kurtarma e-posta adresi yok. Önce üç nokta menüsünden e-posta adresinizi ekleyin.';
+          } else {
+            if (fpEmailInput) {
+              fpEmailInput.classList.remove('hidden');
+              fpEmailInput.value = (document.getElementById('auth-username')?.value || '').trim();
+            }
+            fpEmailInfo.textContent = 'Kullanıcı adınızı veya kayıtlı kurtarma e-posta adresinizi girin; şifre sıfırlama bağlantısı e-postanıza gönderilir.';
+          }
+          fpModal.classList.remove('hidden');
+        };
+        const closeForgotModal = () => fpModal.classList.add('hidden');
+        document.getElementById('btn-open-forgot-login')?.addEventListener('click', () => openForgotModal(false));
+        document.getElementById('btn-open-forgot-ingame')?.addEventListener('click', () => {
+          document.getElementById('change-password-modal')?.classList.add('hidden');
+          openForgotModal(true);
+        });
+        document.getElementById('btn-close-fp')?.addEventListener('click', closeForgotModal);
+
+        document.getElementById('btn-fp-send-email')?.addEventListener('click', async () => {
+          fpErr.classList.add('hidden');
+          if (fpOk) fpOk.classList.add('hidden');
+          const raw = ((fpEmailInput && fpEmailInput.value) || '').trim();
+          let email = '';
+          if (fpInGameMode) {
+            const me = getCurrentOnlineUser();
+            const fbEmail = firebaseAuth && firebaseAuth.currentUser ? (firebaseAuth.currentUser.email || '') : '';
+            email = (me && me.recoveryEmail) || (fbEmail && !fbEmail.endsWith('@sahmatstudio3d.app') ? fbEmail : '') || (isValidEmail(raw) ? raw : '');
+          } else if (isValidEmail(raw)) {
+            email = raw.toLowerCase();
+          } else if (raw) {
+            const uname = raw.toLowerCase();
+            email = getUsernameEmailMap(uname) || '';
+            if (!email && firebaseDb) {
+              try {
+                const mapDoc = await firebaseDb.collection('usernames').doc(uname).get();
+                if (mapDoc.exists && mapDoc.data() && mapDoc.data().email) {
+                  email = String(mapDoc.data().email).trim().toLowerCase();
+                }
+              } catch (e) {}
+            }
+            if (!email) {
+              const targetUser = Object.values(onlineDB.users || {}).find(u => u && ((u.username || '').toLowerCase() === uname || (u.usernameLower || '') === uname));
+              if (!targetUser) { showFpErr('Bu kullanıcı adına ait hesap bulunamadı.'); return; }
+              email = (targetUser.recoveryEmail || '').trim().toLowerCase();
+            }
+          }
+          if (!email || !isValidEmail(email)) {
+            showFpErr('Bu hesapta kayıtlı kurtarma e-posta adresi bulunmuyor.'); return;
+          }
+          if (!firebaseAuth || typeof firebaseAuth.sendPasswordResetEmail !== 'function') {
+            showFpErr('E-posta sıfırlama servisi şu an kullanılamıyor.'); return;
+          }
+          try {
+            await firebaseAuth.sendPasswordResetEmail(email);
+            if (fpOk) {
+              fpOk.textContent = `${maskEmail(email)} adresine şifre sıfırlama bağlantısı gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin.`;
+              fpOk.classList.remove('hidden');
+            }
+            showToast('Sıfırlama e-postası gönderildi!');
+          } catch (err) {
+            const code = (err && err.code) || '';
+            if (code === 'auth/user-not-found') {
+              showFpErr('Bu e-posta adresi Firebase hesabında henüz doğrulanmamış olabilir.');
+            } else if (code === 'auth/invalid-email') {
+              showFpErr('Geçersiz e-posta adresi.');
+            } else if (code === 'auth/too-many-requests') {
+              showFpErr('Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.');
+            } else {
+              showFpErr('Sıfırlama e-postası gönderilemedi. E-posta adresinizin doğrulandığından emin olun.');
+            }
+          }
+        });
+
         avatarInput.addEventListener('change', (ev) => {
           const file = ev.target.files && ev.target.files[0];
           if (!file) return;
@@ -4834,6 +5475,145 @@
       </div>
       <div id="avatar-viewer-name" class="text-sm font-bold text-white truncate max-w-full"></div>
       <div id="avatar-viewer-hint" class="text-[11px] text-slate-400">Kapatmak için ekrana dokunun</div>
+    </div>
+  </div>
+
+
+  <!-- ==================== PROFILE MENU MODAL (3-DOT) ==================== -->
+  <div id="profile-menu-modal" class="hidden fixed inset-0 z-[65] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-4 max-w-xs w-full space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 id="pm-title" class="text-base font-bold text-white">Profil İşlemleri</h3>
+        <button id="btn-close-profile-menu" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="pm-change-photo" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/10 text-sm text-white font-medium text-left transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span id="pm-lbl-photo">Profil Fotoğrafı Değiştir</span>
+        </button>
+        <button id="pm-change-username" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/10 text-sm text-white font-medium text-left transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="pm-lbl-username">Kullanıcı Adı Değiştir</span>
+        </button>
+        <button id="pm-change-password" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/10 text-sm text-white font-medium text-left transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="pm-lbl-password">Şifre Değiştir</span>
+        </button>
+        <button id="pm-recovery-phone" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/10 text-sm text-white font-medium text-left transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-purple-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span id="pm-lbl-phone">Kurtarma E-Posta Adresi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHANGE USERNAME MODAL (1x / MONTH) ==================== -->
+  <div id="change-username-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-xs w-full space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 id="cu-title" class="text-base font-bold text-white">Kullanıcı Adı Değiştir</h3>
+        <button id="btn-close-cu" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cu-limit-note" class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-400/25 rounded-lg px-3 py-2">Kullanıcı adı ayda 1 kez değiştirilebilir.</div>
+      <input id="cu-input" type="text" maxlength="20" placeholder="Yeni kullanıcı adı" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-sky-400 outline-none text-base text-white placeholder-slate-500" />
+      <div id="cu-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-cu" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm text-slate-200 transition">İptal</button>
+        <button id="btn-save-cu" type="button" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHANGE PASSWORD MODAL ==================== -->
+  <div id="change-password-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-xs w-full space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 id="cp-title" class="text-base font-bold text-white">Şifre Değiştir</h3>
+        <button id="btn-close-cp" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <input id="cp-current" type="password" maxlength="32" placeholder="Mevcut şifre" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
+      <input id="cp-new" type="password" maxlength="32" placeholder="Yeni şifre" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
+      <input id="cp-confirm" type="password" maxlength="32" placeholder="Yeni şifre tekrar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
+      <div id="cp-hint" class="text-[10px] text-slate-400">En az 8 karakter, 1 büyük harf ve 1 rakam zorunludur.</div>
+      <button id="btn-open-forgot-ingame" type="button" class="w-full text-left text-xs text-amber-300 hover:text-amber-200 underline underline-offset-4 transition">
+        Şifremi Unuttum (E-Posta ile)
+      </button>
+      <div id="cp-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-cp" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm text-slate-200 transition">İptal</button>
+        <button id="btn-save-cp" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECOVERY EMAIL MODAL ==================== -->
+  <div id="recovery-phone-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-xs w-full space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 id="rp-title" class="text-base font-bold text-white">Kurtarma E-Posta Adresi</h3>
+        <button id="btn-close-rp" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="rp-current-display" class="text-xs text-slate-300 bg-slate-900/70 border border-white/10 rounded-lg px-3 py-2">Kayıtlı e-posta yok</div>
+      <input id="rp-input" type="email" maxlength="100" autocomplete="email" placeholder="E-posta adresiniz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-purple-400 outline-none text-base text-white placeholder-slate-500" />
+      <input id="rp-pass-input" type="password" maxlength="32" autocomplete="current-password" placeholder="Mevcut şifreniz (doğrulama için)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-purple-400 outline-none text-base text-white placeholder-slate-500" />
+      <div class="text-[10px] text-slate-400">E-posta adresinizi hesabınıza bağlamak için doğrulama bağlantısı gönderilir. Onayladıktan sonra şifre sıfırlama bağlantıları bu adrese gelir.</div>
+      <div id="rp-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+      <div id="rp-success" class="hidden text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-lg px-3 py-2"></div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-rp" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm text-slate-200 transition">İptal</button>
+        <button id="btn-save-rp" type="button" class="flex-1 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs sm:text-sm transition">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3D PIECE STYLE PREVIEW & CONFIRM MODAL ==================== -->
+  <div id="piece-style-preview-modal" class="hidden fixed inset-0 z-[72] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-sm w-full space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <div>
+          <h3 id="psp-title" class="text-base font-bold text-white">Taş Görünümü Önizleme</h3>
+          <div id="psp-desc" class="text-[11px] text-slate-400"></div>
+        </div>
+        <button id="btn-cancel-psp-x" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="psp-preview-box" class="relative w-full h-44 rounded-xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-white/10 overflow-hidden cursor-grab active:cursor-grabbing select-none touch-none"></div>
+      <div class="text-[10px] text-center text-slate-400">3D önizlemeyi döndürmek için sürükleyin</div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-psp" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm text-slate-200 transition">İptal</button>
+        <button id="btn-confirm-psp" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition">Onayla ve Seç</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== FORGOT PASSWORD (EMAIL RESET) MODAL ==================== -->
+  <div id="forgot-password-modal" class="hidden fixed inset-0 z-[75] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-xs w-full space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 id="fp-title" class="text-base font-bold text-white">Şifremi Unuttum</h3>
+        <button id="btn-close-fp" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-2.5">
+        <div id="fp-email-info" class="text-xs text-slate-300">Kayıtlı kurtarma e-posta adresinize şifre sıfırlama bağlantısı gönderilir.</div>
+        <input id="fp-email-input" type="email" maxlength="100" autocomplete="email" placeholder="Kullanıcı adınız veya e-posta" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-amber-400 outline-none text-base text-white placeholder-slate-500" />
+        <button id="btn-fp-send-email" type="button" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+          Sıfırlama Bağlantısı Gönder
+        </button>
+      </div>
+      <div id="fp-error" class="hidden text-xs text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+      <div id="fp-success" class="hidden text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-lg px-3 py-2"></div>
     </div>
   </div>
 
