@@ -362,6 +362,11 @@
             </button>
           </div>
 
+          <button id="btn-open-bot-mode" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs sm:text-sm font-semibold text-sky-300 transition active:scale-[0.99]">
+            <span class="w-4 h-4 inline-flex" id="bot-btn-icon"></span>
+            <span>Deneme Modu (Bot'a Karşı)</span>
+          </button>
+
           <button id="btn-swap-names" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-800/85 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm font-medium text-slate-200 transition">
             <span class="w-4 h-4 inline-flex" id="swap-icon"></span>
             <span>Tarafları Değiştir</span>
@@ -400,10 +405,14 @@
           <!-- User avatar + username + unique owner ID + '+' Add Friend button -->
           <div class="flex items-center gap-2 flex-wrap min-w-0">
             <div class="flex items-center gap-2 px-2 py-1 rounded-xl bg-slate-900/90 border border-emerald-500/30 min-w-0">
-              <button id="btn-change-avatar" type="button" title="Profil fotoğrafı seç" aria-label="Profil fotoğrafı seç" class="relative w-8 h-8 rounded-full overflow-hidden border border-amber-400/50 bg-slate-800 shrink-0 flex items-center justify-center">
-                <span id="online-my-avatar-wrap" class="w-full h-full flex items-center justify-center p-1"></span>
-                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-slate-900/90 border border-white/20 p-0.5 text-amber-300 inline-flex" id="online-avatar-cam-icon"></span>
-              </button>
+              <div class="relative w-9 h-9 shrink-0">
+                <button id="btn-view-my-avatar" type="button" title="Profil fotoğrafını büyüt" aria-label="Profil fotoğrafını büyüt" class="w-9 h-9 rounded-full overflow-hidden border border-amber-400/60 bg-slate-800 flex items-center justify-center transition active:scale-95">
+                  <span id="online-my-avatar-wrap" class="w-full h-full flex items-center justify-center p-1"></span>
+                </button>
+                <button id="btn-change-avatar" type="button" title="Profil fotoğrafı değiştir" aria-label="Profil fotoğrafı değiştir" class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-slate-900 border border-amber-400/50 p-0.5 text-amber-300 flex items-center justify-center shadow hover:bg-slate-800 transition">
+                  <span class="w-full h-full inline-flex" id="online-avatar-cam-icon"></span>
+                </button>
+              </div>
               <input id="online-avatar-input" type="file" accept="image/*" class="hidden" />
               <span class="w-2 h-2 rounded-full bg-emerald-400 online-dot shrink-0"></span>
               <span id="online-my-username" class="text-xs sm:text-sm font-bold text-white truncate max-w-[100px] sm:max-w-[150px]">kullanici</span>
@@ -615,7 +624,7 @@
       <form id="online-auth-form" class="space-y-3" novalidate>
         <div class="space-y-1">
           <label for="auth-username" class="text-xs text-slate-300 block">Kullanıcı Adı</label>
-          <input id="auth-username" type="text" maxlength="20" autocomplete="username" placeholder="Örn: emre34 (sadece harf ve rakam)"
+          <input id="auth-username" type="text" maxlength="20" autocomplete="username" placeholder="Kullanıcı adınız"
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
           <div id="auth-username-hint" class="hidden text-[10px] text-slate-400">Sadece harf ve rakam kullanılabilir; sembol, boşluk ve emoji yasaktır.</div>
         </div>
@@ -654,7 +663,7 @@
       </div>
       <div class="space-y-2">
         <label for="add-friend-input" class="text-xs text-slate-300 block">Arkadaşınızın <strong>Sahip Kimliği</strong> (başında <strong>#</strong> ile) veya <strong>Kullanıcı Adı</strong></label>
-        <input id="add-friend-input" type="text" maxlength="24" placeholder="Örn: #A7K9M2 veya emre34"
+        <input id="add-friend-input" type="text" maxlength="24" placeholder="Sahip kimliği (#...) veya kullanıcı adı"
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/15 focus:border-emerald-400 outline-none text-base text-white placeholder-slate-500" />
         <div id="add-friend-suggestions" class="hidden max-h-48 overflow-y-auto space-y-1.5 pt-1"></div>
         <div id="add-friend-feedback" class="hidden text-xs rounded-lg px-3 py-2 border"></div>
@@ -666,12 +675,81 @@
     </div>
   </div>
 
+
+  <!-- ==================== BOT PRACTICE MODE MODAL ==================== -->
+  <div id="bot-mode-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-sm w-full space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 text-sky-300 inline-flex" id="bot-modal-icon"></span>
+          <h3 class="text-base font-bold text-white">Deneme Modu</h3>
+        </div>
+        <button id="btn-close-bot-mode" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <span class="w-4 h-4 inline-flex" id="close-bot-icon"></span>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Zorluk Seviyesi</label>
+        <div class="grid grid-cols-1 gap-2" id="bot-level-group">
+          <button type="button" data-level="very_easy" class="bot-level-btn p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-white">Çok Kolay</div>
+              <div class="text-[11px] text-slate-400">Yeni başlayanlar için rastgele ve rahat hamleler.</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 shrink-0">1/4</span>
+          </button>
+          <button type="button" data-level="easy" class="bot-level-btn p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-white">Kolay</div>
+              <div class="text-[11px] text-slate-400">Temel taş alma odaklı, bazen hata yapar.</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 shrink-0">2/4</span>
+          </button>
+          <button type="button" data-level="medium" class="bot-level-btn p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-white">Orta</div>
+              <div class="text-[11px] text-slate-400">2 hamle ilerisini hesaplar, dengeli oynar.</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 shrink-0">3/4</span>
+          </button>
+          <button type="button" data-level="hard" class="bot-level-btn p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-white">Zor</div>
+              <div class="text-[11px] text-slate-400">3 hamle derinliğinde keskin ve taktiksel oyun.</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-300 shrink-0">4/4</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Taraf Seçimi</label>
+        <div class="grid grid-cols-3 gap-1.5" id="bot-side-group">
+          <button type="button" data-side="w" class="bot-side-btn py-2 rounded-lg border text-xs font-semibold transition">Beyaz</button>
+          <button type="button" data-side="b" class="bot-side-btn py-2 rounded-lg border text-xs font-semibold transition">Siyah</button>
+          <button type="button" data-side="random" class="bot-side-btn py-2 rounded-lg border text-xs font-semibold transition">Rastgele</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button id="btn-cancel-bot-mode" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm text-slate-200 transition">İptal</button>
+        <button id="btn-start-bot-match" type="button" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition">Maça Başla</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== FRIEND ACTION / GAME INVITE MODAL ==================== -->
   <div id="friend-action-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl p-5 max-w-sm w-full space-y-4 text-center">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <h3 id="friend-action-name" class="text-base font-bold text-white truncate">Arkadaş</h3>
-        <button id="btn-close-friend-action" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="friend-action-avatar-btn" type="button" title="Profil fotoğrafını büyüt" aria-label="Profil fotoğrafını büyüt" class="w-10 h-10 rounded-full overflow-hidden border border-amber-400/50 bg-slate-800 shrink-0 flex items-center justify-center transition active:scale-95">
+            <span id="friend-action-avatar-wrap" class="w-full h-full flex items-center justify-center p-1.5"></span>
+          </button>
+          <h3 id="friend-action-name" class="text-base font-bold text-white truncate">Arkadaş</h3>
+        </div>
+        <button id="btn-close-friend-action" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 shrink-0" aria-label="Kapat">
           <span class="w-4 h-4 inline-flex" id="close-friend-action-icon"></span>
         </button>
       </div>
@@ -739,15 +817,38 @@
       </div>
 
       <div class="flex-1 overflow-y-auto space-y-5 pr-1">
-        <div class="space-y-2 pb-3 border-b border-white/10">
-          <label class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Uygulama Teması</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-ui-theme="light" class="ui-theme-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition">
-              <span class="w-4 h-4 inline-flex text-amber-500" id="theme-sun-icon"></span><span>Açık Tema</span>
-            </button>
-            <button type="button" data-ui-theme="dark" class="ui-theme-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition">
-              <span class="w-4 h-4 inline-flex text-sky-300" id="theme-moon-icon"></span><span>Koyu Tema</span>
-            </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-3 border-b border-white/10">
+          <div class="space-y-2">
+            <label id="lbl-ui-theme" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Uygulama Teması</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-ui-theme="light" class="ui-theme-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition">
+                <span class="w-4 h-4 inline-flex text-amber-500" id="theme-sun-icon"></span><span id="lbl-theme-light">Açık Tema</span>
+              </button>
+              <button type="button" data-ui-theme="dark" class="ui-theme-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition">
+                <span class="w-4 h-4 inline-flex text-sky-300" id="theme-moon-icon"></span><span id="lbl-theme-dark">Koyu Tema</span>
+              </button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label id="lbl-language" for="language-select" class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Dil</label>
+            <select id="language-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-white/15 text-sm text-white outline-none focus:border-amber-400">
+              <option value="tr">Türkçe</option>
+              <option value="en">English</option>
+              <option value="de">Deutsch</option>
+              <option value="fr">Français</option>
+              <option value="es">Español</option>
+              <option value="it">Italiano</option>
+              <option value="pt">Português</option>
+              <option value="ru">Русский</option>
+              <option value="ar">العربية</option>
+              <option value="zh">中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="nl">Nederlands</option>
+              <option value="pl">Polski</option>
+              <option value="az">Azərbaycanca</option>
+              <option value="uk">Українська</option>
+            </select>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1022,6 +1123,7 @@
   <script>
     // ==================== CUSTOM SVG UI ICONS (ZERO EMOJIS) ====================
     const UI_ICONS = {
+      bot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6M8 14h.01M16 14h.01M9 17h6"/></svg>`,
       sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`,
       moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
       camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
@@ -1135,7 +1237,7 @@
     const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
     const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
-    let settings = { viewMode: 'rotate', boardTheme: 'walnut', p1Color: '#f5e6c8', p2Color: '#1e293b', soundEnabled: true, turnSeconds: 0, uiTheme: 'light' };
+    let settings = { viewMode: 'rotate', boardTheme: 'walnut', p1Color: '#f5e6c8', p2Color: '#1e293b', soundEnabled: true, turnSeconds: 0, uiTheme: 'light', language: 'tr' };
     let playerStats = {};
     let game = {
       board: [], turn: 'w', p1Name: 'Oyuncu 1', p2Name: 'Oyuncu 2',
@@ -1143,7 +1245,8 @@
       selected: null, legalMoves: [], lastMove: null, history: [],
       capturedByW: [], capturedByB: [], isOver: false, resultRecorded: false,
       turnRemaining: 0, timerInterval: null, pendingPromotion: null,
-      isOnline: false, onlineMatchId: null, mySide: null, oppOwnerId: null
+      isOnline: false, onlineMatchId: null, mySide: null, oppOwnerId: null,
+      isBot: false, botLevel: "medium", botTimeoutId: null
     };
 
     // ==================== ONLINE SYSTEM STATE ====================
@@ -1661,6 +1764,73 @@
       loadOnlineDB();
     }
     function saveSettings() { try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+
+    const I18N = {
+      tr: { playerSelect:'Oyuncu Seçimi', register:'Oyuncu Kaydet', scores:'Skorlar', start:'Oyunu Başlat', online:'Online', botMode:"Deneme Modu (Bot'a Karşı)", swap:'Tarafları Değiştir', settings:'Ayarlar', howto:'Nasıl Oynanır', about:'Hakkında', settingsTitle:'Oyun Ayarları', theme:'Uygulama Teması', lightTheme:'Açık Tema', darkTheme:'Koyu Tema', language:'Dil', login:'Giriş Yap', registerTab:'Kayıt Ol', username:'Kullanıcı Adı', password:'Şifre', addFriend:'Arkadaş Ekle', close:'Kapat', save:'Kaydet', cancel:'İptal', cropTitle:'Fotoğrafı Kırp', cropHint:'Kaydırarak alanı seçin, aşağıdan yakınlaştırın.', viewerHint:'Kapatmak için ekrana dokunun', botTitle:'Deneme Modu', difficulty:'Zorluk Seviyesi', veryEasy:'Çok Kolay', easy:'Kolay', medium:'Orta', hard:'Zor', sendInvite:'Oyun İsteği Gönder', sendReq:'İstek Gönder', onlineLabel:'Çevrimiçi', offlineLabel:'Çevrimdışı', noPhoto:'Fotoğraf yok' },
+      en: { playerSelect:'Player Selection', register:'Add Player', scores:'Scores', start:'Start Game', online:'Online', botMode:'Practice Mode (vs Bot)', swap:'Swap Sides', settings:'Settings', howto:'How to Play', about:'About', settingsTitle:'Game Settings', theme:'App Theme', lightTheme:'Light Theme', darkTheme:'Dark Theme', language:'Language', login:'Sign In', registerTab:'Register', username:'Username', password:'Password', addFriend:'Add Friend', close:'Close', save:'Save', cancel:'Cancel', cropTitle:'Crop Photo', cropHint:'Drag to position, use the slider to zoom.', viewerHint:'Tap anywhere to close', botTitle:'Practice Mode', difficulty:'Difficulty', veryEasy:'Very Easy', easy:'Easy', medium:'Medium', hard:'Hard', sendInvite:'Send Game Invite', sendReq:'Send Request', onlineLabel:'Online', offlineLabel:'Offline', noPhoto:'No photo' },
+      de: { playerSelect:'Spielerauswahl', register:'Spieler anlegen', scores:'Punkte', start:'Spiel starten', online:'Online', botMode:'Übungsmodus (gegen Bot)', swap:'Seiten tauschen', settings:'Einstellungen', howto:'Anleitung', about:'Über', settingsTitle:'Spieleinstellungen', theme:'Design', lightTheme:'Hell', darkTheme:'Dunkel', language:'Sprache', login:'Anmelden', registerTab:'Registrieren', username:'Benutzername', password:'Passwort', addFriend:'Freund hinzufügen', close:'Schließen', save:'Speichern', cancel:'Abbrechen', cropTitle:'Foto zuschneiden', cropHint:'Ziehen zum Verschieben, Regler zum Zoomen.', viewerHint:'Zum Schließen tippen', botTitle:'Übungsmodus', difficulty:'Schwierigkeit', veryEasy:'Sehr leicht', easy:'Leicht', medium:'Mittel', hard:'Schwer', sendInvite:'Spieleinladung senden', sendReq:'Anfrage senden', onlineLabel:'Online', offlineLabel:'Offline', noPhoto:'Kein Foto' },
+      fr: { playerSelect:'Sélection des joueurs', register:'Ajouter joueur', scores:'Scores', start:'Démarrer', online:'En ligne', botMode:'Mode entraînement (Bot)', swap:'Inverser', settings:'Paramètres', howto:'Règles', about:'À propos', settingsTitle:'Paramètres du jeu', theme:'Thème', lightTheme:'Clair', darkTheme:'Sombre', language:'Langue', login:'Connexion', registerTab:'Inscription', username:"Nom d'utilisateur", password:'Mot de passe', addFriend:'Ajouter un ami', close:'Fermer', save:'Enregistrer', cancel:'Annuler', cropTitle:'Recadrer la photo', cropHint:'Glissez pour déplacer, zoomez avec le curseur.', viewerHint:'Touchez pour fermer', botTitle:'Mode entraînement', difficulty:'Difficulté', veryEasy:'Très facile', easy:'Facile', medium:'Moyen', hard:'Difficile', sendInvite:'Inviter à jouer', sendReq:'Envoyer', onlineLabel:'En ligne', offlineLabel:'Hors ligne', noPhoto:'Aucune photo' },
+      es: { playerSelect:'Selección de jugadores', register:'Registrar', scores:'Puntuaciones', start:'Iniciar juego', online:'En línea', botMode:'Modo práctica (Bot)', swap:'Cambiar lados', settings:'Ajustes', howto:'Cómo jugar', about:'Acerca de', settingsTitle:'Ajustes del juego', theme:'Tema', lightTheme:'Claro', darkTheme:'Oscuro', language:'Idioma', login:'Iniciar sesión', registerTab:'Registrarse', username:'Usuario', password:'Contraseña', addFriend:'Añadir amigo', close:'Cerrar', save:'Guardar', cancel:'Cancelar', cropTitle:'Recortar foto', cropHint:'Arrastra para mover y usa el control para zoom.', viewerHint:'Toca para cerrar', botTitle:'Modo práctica', difficulty:'Dificultad', veryEasy:'Muy fácil', easy:'Fácil', medium:'Medio', hard:'Difícil', sendInvite:'Invitar a jugar', sendReq:'Enviar', onlineLabel:'En línea', offlineLabel:'Desconectado', noPhoto:'Sin foto' },
+      it: { playerSelect:'Selezione giocatori', register:'Aggiungi giocatore', scores:'Punteggi', start:'Inizia partita', online:'Online', botMode:'Modalità pratica (Bot)', swap:'Scambia lati', settings:'Impostazioni', howto:'Come giocare', about:'Info', settingsTitle:'Impostazioni di gioco', theme:'Tema', lightTheme:'Chiaro', darkTheme:'Scuro', language:'Lingua', login:'Accedi', registerTab:'Registrati', username:'Nome utente', password:'Password', addFriend:'Aggiungi amico', close:'Chiudi', save:'Salva', cancel:'Annulla', cropTitle:'Ritaglia foto', cropHint:'Trascina per spostare e usa lo slider per lo zoom.', viewerHint:'Tocca per chiudere', botTitle:'Modalità pratica', difficulty:'Difficoltà', veryEasy:'Molto facile', easy:'Facile', medium:'Medio', hard:'Difficile', sendInvite:'Invita a giocare', sendReq:'Invia', onlineLabel:'Online', offlineLabel:'Offline', noPhoto:'Nessuna foto' },
+      pt: { playerSelect:'Seleção de jogadores', register:'Adicionar jogador', scores:'Placar', start:'Iniciar jogo', online:'Online', botMode:'Modo treino (Bot)', swap:'Trocar lados', settings:'Configurações', howto:'Como jogar', about:'Sobre', settingsTitle:'Configurações do jogo', theme:'Tema', lightTheme:'Claro', darkTheme:'Escuro', language:'Idioma', login:'Entrar', registerTab:'Registrar', username:'Usuário', password:'Senha', addFriend:'Adicionar amigo', close:'Fechar', save:'Salvar', cancel:'Cancelar', cropTitle:'Recortar foto', cropHint:'Arraste para posicionar e use o controle para zoom.', viewerHint:'Toque para fechar', botTitle:'Modo treino', difficulty:'Dificuldade', veryEasy:'Muito fácil', easy:'Fácil', medium:'Médio', hard:'Difícil', sendInvite:'Convidar para jogar', sendReq:'Enviar', onlineLabel:'Online', offlineLabel:'Offline', noPhoto:'Sem foto' },
+      ru: { playerSelect:'Выбор игроков', register:'Добавить игрока', scores:'Счёт', start:'Начать игру', online:'Онлайн', botMode:'Тренировка (Бот)', swap:'Сменить стороны', settings:'Настройки', howto:'Как играть', about:'О приложении', settingsTitle:'Настройки игры', theme:'Тема', lightTheme:'Светлая', darkTheme:'Тёмная', language:'Язык', login:'Войти', registerTab:'Регистрация', username:'Имя пользователя', password:'Пароль', addFriend:'Добавить друга', close:'Закрыть', save:'Сохранить', cancel:'Отмена', cropTitle:'Обрезать фото', cropHint:'Перетащите и выберите масштаб.', viewerHint:'Нажмите, чтобы закрыть', botTitle:'Тренировка', difficulty:'Сложность', veryEasy:'Очень легко', easy:'Легко', medium:'Средне', hard:'Сложно', sendInvite:'Пригласить', sendReq:'Отправить', onlineLabel:'В сети', offlineLabel:'Не в сети', noPhoto:'Нет фото' },
+      ar: { playerSelect:'اختيار اللاعبين', register:'إضافة لاعب', scores:'النتائج', start:'ابدأ اللعبة', online:'أونلاين', botMode:'وضع التدريب (ضد البوت)', swap:'تبديل الجوانب', settings:'الإعدادات', howto:'طريقة اللعب', about:'حول', settingsTitle:'إعدادات اللعبة', theme:'المظهر', lightTheme:'فاتح', darkTheme:'داكن', language:'اللغة', login:'تسجيل الدخول', registerTab:'إنشاء حساب', username:'اسم المستخدم', password:'كلمة المرور', addFriend:'إضافة صديق', close:'إغلاق', save:'حفظ', cancel:'إلغاء', cropTitle:'قص الصورة', cropHint:'اسحب للتحريك واستخدم الشريط للتكبير.', viewerHint:'اضغط للإغلاق', botTitle:'وضع التدريب', difficulty:'الصعوبة', veryEasy:'سهل جداً', easy:'سهل', medium:'متوسط', hard:'صعب', sendInvite:'دعوة للعب', sendReq:'إرسال', onlineLabel:'متصل', offlineLabel:'غير متصل', noPhoto:'لا توجد صورة' },
+      zh: { playerSelect:'选择玩家', register:'添加玩家', scores:'战绩', start:'开始游戏', online:'联机', botMode:'练习模式（对战电脑）', swap:'交换黑白', settings:'设置', howto:'玩法说明', about:'关于', settingsTitle:'游戏设置', theme:'主题', lightTheme:'浅色', darkTheme:'深色', language:'语言', login:'登录', registerTab:'注册', username:'用户名', password:'密码', addFriend:'添加好友', close:'关闭', save:'保存', cancel:'取消', cropTitle:'裁剪头像', cropHint:'拖动调整位置，滑块缩放。', viewerHint:'点击任意处关闭', botTitle:'练习模式', difficulty:'难度', veryEasy:'非常简单', easy:'简单', medium:'中等', hard:'困难', sendInvite:'发送邀请', sendReq:'发送请求', onlineLabel:'在线', offlineLabel:'离线', noPhoto:'暂无头像' },
+      ja: { playerSelect:'プレイヤー選択', register:'プレイヤー登録', scores:'スコア', start:'ゲーム開始', online:'オンライン', botMode:'練習モード (Bot)', swap:'先後交代', settings:'設定', howto:'遊び方', about:'概要', settingsTitle:'ゲーム設定', theme:'テーマ', lightTheme:'ライト', darkTheme:'ダーク', language:'言語', login:'ログイン', registerTab:'新規登録', username:'ユーザー名', password:'パスワード', addFriend:'フレンド追加', close:'閉じる', save:'保存', cancel:'キャンセル', cropTitle:'写真をトリミング', cropHint:'ドラッグで位置調整、スライダーで拡大縮小。', viewerHint:'画面をタップして閉じる', botTitle:'練習モード', difficulty:'難易度', veryEasy:'とても簡単', easy:'簡単', medium:'普通', hard:'難しい', sendInvite:'対局に招待', sendReq:'申請を送る', onlineLabel:'オンライン', offlineLabel:'オフライン', noPhoto:'写真なし' },
+      ko: { playerSelect:'플레이어 선택', register:'플레이어 추가', scores:'전적', start:'게임 시작', online:'온라인', botMode:'연습 모드 (봇)', swap:'진영 바꾸기', settings:'설정', howto:'게임 방법', about:'정보', settingsTitle:'게임 설정', theme:'테마', lightTheme:'라이트', darkTheme:'다크', language:'언어', login:'로그인', registerTab:'회원가입', username:'사용자 이름', password:'비밀번호', addFriend:'친구 추가', close:'닫기', save:'저장', cancel:'취소', cropTitle:'사진 자르기', cropHint:'드래그하여 이동하고 슬라이더로 확대/축소하세요.', viewerHint:'화면을 탭해 닫기', botTitle:'연습 모드', difficulty:'난이도', veryEasy:'매우 쉬움', easy:'쉬움', medium:'보통', hard:'어려움', sendInvite:'게임 초대', sendReq:'요청 보내기', onlineLabel:'온라인', offlineLabel:'오프라인', noPhoto:'사진 없음' },
+      nl: { playerSelect:'Spelerselectie', register:'Speler toevoegen', scores:'Scores', start:'Start spel', online:'Online', botMode:'Oefenmodus (Bot)', swap:'Wissel zijde', settings:'Instellingen', howto:'Spelregels', about:'Over', settingsTitle:'Spelinstellingen', theme:'Thema', lightTheme:'Licht', darkTheme:'Donker', language:'Taal', login:'Inloggen', registerTab:'Registreren', username:'Gebruikersnaam', password:'Wachtwoord', addFriend:'Vriend toevoegen', close:'Sluiten', save:'Opslaan', cancel:'Annuleren', cropTitle:'Foto bijsnijden', cropHint:'Sleep om te verplaatsen, schuif om te zoomen.', viewerHint:'Tik om te sluiten', botTitle:'Oefenmodus', difficulty:'Moeilijkheid', veryEasy:'Heel makkelijk', easy:'Makkelijk', medium:'Gemiddeld', hard:'Moeilijk', sendInvite:'Uitnodigen', sendReq:'Verzenden', onlineLabel:'Online', offlineLabel:'Offline', noPhoto:'Geen foto' },
+      pl: { playerSelect:'Wybór graczy', register:'Dodaj gracza', scores:'Wyniki', start:'Rozpocznij', online:'Online', botMode:'Tryb treningu (Bot)', swap:'Zamień strony', settings:'Ustawienia', howto:'Zasady', about:'O grze', settingsTitle:'Ustawienia gry', theme:'Motyw', lightTheme:'Jasny', darkTheme:'Ciemny', language:'Język', login:'Zaloguj się', registerTab:'Zarejestruj', username:'Nazwa użytkownika', password:'Hasło', addFriend:'Dodaj znajomego', close:'Zamknij', save:'Zapisz', cancel:'Anuluj', cropTitle:'Przytnij zdjęcie', cropHint:'Przeciągnij, aby ustawić, i użyj suwaka.', viewerHint:'Dotknij, aby zamknąć', botTitle:'Tryb treningu', difficulty:'Poziom trudności', veryEasy:'Bardzo łatwy', easy:'Łatwy', medium:'Średni', hard:'Trudny', sendInvite:'Zaproś do gry', sendReq:'Wyślij', onlineLabel:'Online', offlineLabel:'Offline', noPhoto:'Brak zdjęcia' },
+      az: { playerSelect:'Oyunçu Seçimi', register:'Oyunçu Əlavə Et', scores:'Xallar', start:'Oyunu Başlat', online:'Onlayn', botMode:'Məşq Rejimi (Bot)', swap:'Tərəfləri Dəyiş', settings:'Ayarlar', howto:'Necə Oynanır', about:'Haqqında', settingsTitle:'Oyun Ayarları', theme:'Tema', lightTheme:'Açıq Tema', darkTheme:'Tünd Tema', language:'Dil', login:'Daxil Ol', registerTab:'Qeydiyyat', username:'İstifadəçi Adı', password:'Şifrə', addFriend:'Dost Əlavə Et', close:'Bağla', save:'Yadda Saxla', cancel:'Ləğv Et', cropTitle:'Şəkli Kəs', cropHint:'Sürüşdürərək seçin, aşağıdan böyüdün.', viewerHint:'Bağlamaq üçün ekrana toxunun', botTitle:'Məşq Rejimi', difficulty:'Çətinlik', veryEasy:'Çox Asan', easy:'Asan', medium:'Orta', hard:'Çətin', sendInvite:'Oyun Dəvəti Göndər', sendReq:'Sorğu Göndər', onlineLabel:'Onlayn', offlineLabel:'Oflayn', noPhoto:'Şəkil yoxdur' },
+      uk: { playerSelect:'Вибір гравців', register:'Додати гравця', scores:'Рахунок', start:'Почати гру', online:'Онлайн', botMode:'Тренування (Бот)', swap:'Змінити сторони', settings:'Налаштування', howto:'Як грати', about:'Про гру', settingsTitle:'Налаштування гри', theme:'Тема', lightTheme:'Світла', darkTheme:'Темна', language:'Мова', login:'Увійти', registerTab:'Реєстрація', username:"Ім'я користувача", password:'Пароль', addFriend:'Додати друга', close:'Закрити', save:'Зберегти', cancel:'Скасувати', cropTitle:'Обрізати фото', cropHint:'Перетягніть і налаштуйте масштаб.', viewerHint:'Торкніться, щоб закрити', botTitle:'Тренування', difficulty:'Складність', veryEasy:'Дуже легко', easy:'Легко', medium:'Середньо', hard:'Складно', sendInvite:'Запросити', sendReq:'Надіслати', onlineLabel:'В мережі', offlineLabel:'Не в мережі', noPhoto:'Немає фото' }
+    };
+    function t(key) {
+      const lang = settings.language || 'tr';
+      return (I18N[lang] && I18N[lang][key]) || I18N.tr[key] || key;
+    }
+    function applyLanguage() {
+      const lang = settings.language || 'tr';
+      document.documentElement.lang = lang;
+      const setSpan = (btnId, txt) => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        const spans = el.querySelectorAll('span');
+        if (spans.length >= 2) spans[1].textContent = txt;
+        else el.textContent = txt;
+      };
+      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const lobbyTitle = document.querySelector('#lobby-screen h2');
+      if (lobbyTitle) lobbyTitle.textContent = t('playerSelect');
+      setSpan('btn-open-register', t('register'));
+      setSpan('btn-start-game', t('start'));
+      const onBtn = document.getElementById('btn-open-online');
+      if (onBtn) { const sp = onBtn.querySelectorAll('span'); if (sp[1]) sp[1].textContent = t('online'); }
+      setSpan('btn-open-bot-mode', t('botMode'));
+      setSpan('btn-swap-names', t('swap'));
+      setSpan('btn-open-settings-lobby', t('settings'));
+      setSpan('btn-open-howto', t('howto'));
+      setSpan('btn-open-about', t('about'));
+      const sTitle = document.querySelector('#settings-modal h3');
+      if (sTitle) sTitle.textContent = t('settingsTitle');
+      setText('lbl-ui-theme', t('theme'));
+      setText('lbl-theme-light', t('lightTheme'));
+      setText('lbl-theme-dark', t('darkTheme'));
+      setText('lbl-language', t('language'));
+      setText('auth-tab-login', t('login'));
+      setText('auth-tab-register', t('registerTab'));
+      setText('btn-send-friend-request', t('sendReq'));
+      setText('btn-cancel-add-friend', t('close'));
+      setText('btn-send-game-invite', t('sendInvite'));
+      setText('avatar-crop-title', t('cropTitle'));
+      setText('avatar-crop-hint', t('cropHint'));
+      setText('btn-save-avatar-crop', t('save'));
+      setText('btn-cancel-avatar-crop', t('cancel'));
+      setText('avatar-viewer-hint', t('viewerHint'));
+      const bTitle = document.querySelector('#bot-mode-modal h3');
+      if (bTitle) bTitle.textContent = t('botTitle');
+      const lSel = document.getElementById('language-select');
+      if (lSel && lSel.value !== lang) lSel.value = lang;
+    }
+
     function saveStats() { try { localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(playerStats)); } catch (e) {} }
 
     function getOrCreatePlayer(name) {
@@ -1673,6 +1843,7 @@
     function recordGameResult(winnerSide) {
       if (game.resultRecorded) return;
       game.resultRecorded = true;
+      if (game.isBot) return;
       if (game.isOnline) {
         const me = getCurrentOnlineUser();
         if (me) {
@@ -2014,7 +2185,7 @@
       if (!camera) return;
       const asp = camera.aspect || 1.2;
       const aspectBoost = asp < 1.05 ? (1.05 / Math.max(asp, 0.52)) : 1.0;
-      if (game.isOnline) {
+      if (game.isOnline || game.isBot) {
         const myTheta = game.mySide === 'w' ? 0 : Math.PI;
         camState.targetPhi = 0.56;
         camState.targetRadius = 13.6 * aspectBoost;
@@ -2327,7 +2498,7 @@
     function onThreePointerDown(event) {
       if (event && event.preventDefault) event.preventDefault();
       if (game.isOver || game.pendingPromotion) return;
-      if (game.isOnline && game.turn !== game.mySide) {
+      if ((game.isOnline || game.isBot) && game.turn !== game.mySide) {
         showToast('Sıra rakipte, lütfen bekleyin.');
         return;
       }
@@ -2364,15 +2535,185 @@
     }
 
     // ==================== GAME FLOW ====================
+    // ==================== 4-LEVEL CHESS AI ENGINE (DENEME MODU) ====================
+    const BOT_LEVEL_LABELS = {
+      very_easy: 'Çok Kolay',
+      easy: 'Kolay',
+      medium: 'Orta',
+      hard: 'Zor'
+    };
+    const AI_PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+    const PST_PAWN = [
+      [0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],
+      [5,5,10,25,25,10,5,5],[0,0,0,20,20,0,0,0],[5,-5,-10,0,0,-10,-5,5],
+      [5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]
+    ];
+    const PST_KNIGHT = [
+      [-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,10,15,15,10,0,-30],
+      [-30,5,15,20,20,15,5,-30],[-30,0,15,20,20,15,0,-30],[-30,5,10,15,15,10,5,-30],
+      [-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]
+    ];
+    const PST_BISHOP = [
+      [-20,-10,-10,-10,-10,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,10,10,5,0,-10],
+      [-10,5,5,10,10,5,5,-10],[-10,0,10,10,10,10,0,-10],[-10,10,10,10,10,10,10,-10],
+      [-10,5,0,0,0,0,5,-10],[-20,-10,-10,-10,-10,-10,-10,-20]
+    ];
+    const PST_ROOK = [
+      [0,0,0,0,0,0,0,0],[5,10,10,10,10,10,10,5],[-5,0,0,0,0,0,0,-5],
+      [-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],
+      [-5,0,0,0,0,0,0,-5],[0,0,0,5,5,0,0,0]
+    ];
+    const PST_QUEEN = [
+      [-20,-10,-10,-5,-5,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,5,5,5,0,-10],
+      [-5,0,5,5,5,5,0,-5],[0,0,5,5,5,5,0,-5],[-10,5,5,5,5,5,0,-10],
+      [-10,0,5,0,0,0,0,-10],[-20,-10,-10,-5,-5,-10,-10,-20]
+    ];
+    const PST_KING = [
+      [-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],
+      [-20,-30,-30,-40,-40,-30,-30,-20],[-10,-20,-20,-20,-20,-20,-20,-10],
+      [20,20,0,0,0,0,20,20],[20,30,10,0,0,10,30,20]
+    ];
+    const PST_MAP = { p: PST_PAWN, n: PST_KNIGHT, b: PST_BISHOP, r: PST_ROOK, q: PST_QUEEN, k: PST_KING };
+
+    function evaluateBoard(board, aiColor) {
+      let score = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = board[r][c];
+          if (!p) continue;
+          const pstRow = p.color === 'w' ? r : 7 - r;
+          const posVal = PST_MAP[p.type] ? PST_MAP[p.type][pstRow][c] : 0;
+          const val = (AI_PIECE_VALUES[p.type] || 0) + posVal;
+          score += p.color === aiColor ? val : -val;
+        }
+      }
+      return score;
+    }
+
+    function nextCastlingState(castling, piece, fromR, fromC, move, captured) {
+      const nc = { ...castling };
+      if (piece && piece.type === 'k') {
+        if (piece.color === 'w') { nc.wK = false; nc.wQ = false; } else { nc.bK = false; nc.bQ = false; }
+      }
+      if (piece && piece.type === 'r') {
+        if (fromR === 7 && fromC === 0) nc.wQ = false; if (fromR === 7 && fromC === 7) nc.wK = false;
+        if (fromR === 0 && fromC === 0) nc.bQ = false; if (fromR === 0 && fromC === 7) nc.bK = false;
+      }
+      if (captured && captured.type === 'r') {
+        if (move.r === 7 && move.c === 0) nc.wQ = false; if (move.r === 7 && move.c === 7) nc.wK = false;
+        if (move.r === 0 && move.c === 0) nc.bQ = false; if (move.r === 0 && move.c === 7) nc.bK = false;
+      }
+      return nc;
+    }
+
+    function moveOrderScore(board, item) {
+      const attacker = board[item.fromR][item.fromC];
+      const target = board[item.move.r][item.move.c];
+      let s = 0;
+      if (target) s += 10 * (AI_PIECE_VALUES[target.type] || 0) - (attacker ? (AI_PIECE_VALUES[attacker.type] || 0) : 0);
+      if (item.move.promotion) s += 800;
+      if (item.move.castle) s += 120;
+      return s;
+    }
+
+    function minimaxAB(board, color, castling, enPassant, depth, alpha, beta, maximizing, aiColor) {
+      const moves = getAllLegalMoves(board, color, castling, enPassant);
+      if (moves.length === 0) {
+        if (isInCheck(board, color)) return maximizing ? (-99999 - depth) : (99999 + depth);
+        return 0;
+      }
+      if (depth === 0) return evaluateBoard(board, aiColor);
+
+      moves.sort((a, b) => moveOrderScore(board, b) - moveOrderScore(board, a));
+      const nextColor = color === 'w' ? 'b' : 'w';
+
+      if (maximizing) {
+        let best = -Infinity;
+        for (const item of moves) {
+          const piece = board[item.fromR][item.fromC];
+          const { next, captured } = applyMoveToBoard(board, item.fromR, item.fromC, item.move, 'q');
+          const nc = nextCastlingState(castling, piece, item.fromR, item.fromC, item.move, captured);
+          const ep = item.move.doublePawn ? { r: (item.fromR + item.move.r) / 2, c: item.fromC } : null;
+          const val = minimaxAB(next, nextColor, nc, ep, depth - 1, alpha, beta, false, aiColor);
+          if (val > best) best = val;
+          if (best > alpha) alpha = best;
+          if (beta <= alpha) break;
+        }
+        return best;
+      } else {
+        let best = Infinity;
+        for (const item of moves) {
+          const piece = board[item.fromR][item.fromC];
+          const { next, captured } = applyMoveToBoard(board, item.fromR, item.fromC, item.move, 'q');
+          const nc = nextCastlingState(castling, piece, item.fromR, item.fromC, item.move, captured);
+          const ep = item.move.doublePawn ? { r: (item.fromR + item.move.r) / 2, c: item.fromC } : null;
+          const val = minimaxAB(next, nextColor, nc, ep, depth - 1, alpha, beta, true, aiColor);
+          if (val < best) best = val;
+          if (best < beta) beta = best;
+          if (beta <= alpha) break;
+        }
+        return best;
+      }
+    }
+
+    function chooseBotMove(level) {
+      const aiColor = game.turn;
+      const moves = getAllLegalMoves(game.board, aiColor, game.castling, game.enPassant);
+      if (moves.length === 0) return null;
+
+      if (level === 'very_easy') {
+        const caps = moves.filter(m => m.move.capture);
+        if (caps.length > 0 && Math.random() < 0.20) {
+          return caps[Math.floor(Math.random() * caps.length)];
+        }
+        return moves[Math.floor(Math.random() * moves.length)];
+      }
+
+      const depth = level === 'easy' ? 1 : level === 'medium' ? 2 : 3;
+      const jitter = level === 'easy' ? 170 : level === 'medium' ? 32 : 0;
+
+      moves.sort((a, b) => moveOrderScore(game.board, b) - moveOrderScore(game.board, a));
+      const nextColor = aiColor === 'w' ? 'b' : 'w';
+      let bestScore = -Infinity;
+      let bestMove = moves[0];
+
+      for (const item of moves) {
+        const piece = game.board[item.fromR][item.fromC];
+        const { next, captured } = applyMoveToBoard(game.board, item.fromR, item.fromC, item.move, 'q');
+        const nc = nextCastlingState(game.castling, piece, item.fromR, item.fromC, item.move, captured);
+        const ep = item.move.doublePawn ? { r: (item.fromR + item.move.r) / 2, c: item.fromC } : null;
+        let score = minimaxAB(next, nextColor, nc, ep, depth - 1, -Infinity, Infinity, false, aiColor);
+        if (jitter > 0) score += (Math.random() * 2 - 1) * jitter;
+        if (score > bestScore) { bestScore = score; bestMove = item; }
+      }
+      return bestMove;
+    }
+
+    function clearBotTimer() {
+      if (game.botTimeoutId) { clearTimeout(game.botTimeoutId); game.botTimeoutId = null; }
+    }
+
+    function scheduleBotMove() {
+      clearBotTimer();
+      if (!game.isBot || game.isOver || game.turn === game.mySide) return;
+      game.botTimeoutId = setTimeout(() => {
+        game.botTimeoutId = null;
+        if (!game.isBot || game.isOver || game.turn === game.mySide) return;
+        const choice = chooseBotMove(game.botLevel || 'medium');
+        if (choice) executeMove(choice.fromR, choice.fromC, choice.move, 'q');
+      }, 650);
+    }
+
     function startNewGame(isOnlineRestart = false) {
-      stopTimer();
+      stopTimer(); clearBotTimer();
       game.board = createInitialBoard(); game.turn = 'w';
       game.castling = { wK: true, wQ: true, bK: true, bQ: true }; game.enPassant = null; game.halfMoveClock = 0;
       game.selected = null; game.legalMoves = []; game.lastMove = null; game.history = [];
       game.capturedByW = []; game.capturedByB = []; game.isOver = false; game.resultRecorded = false;
       game.pendingPromotion = null; game.turnRemaining = settings.turnSeconds;
 
-      if (!isOnlineRestart && !game.isOnline) {
+      if (!isOnlineRestart && !game.isOnline && !game.isBot) {
         game.onlineMatchId = null;
         game.mySide = null;
         game.oppOwnerId = null;
@@ -2385,7 +2726,8 @@
       build3DBoard();
       renderGameScreen();
       requestAnimationFrame(() => { resizeThree(); updateCameraTargets(true); });
-      if (settings.turnSeconds > 0 && !game.isOnline) startTurnTimer();
+      if (settings.turnSeconds > 0 && !game.isOnline && !game.isBot) startTurnTimer();
+      if (game.isBot && game.turn !== game.mySide) scheduleBotMove();
     }
 
     function startOnlineMatch(match) {
@@ -2636,8 +2978,9 @@
         return;
       }
       if (oppInCheck) playSound('check'); else if (captured) playSound('capture'); else playSound('move');
-      if (settings.turnSeconds > 0 && !game.isOnline) startTurnTimer();
+      if (settings.turnSeconds > 0 && !game.isOnline && !game.isBot) startTurnTimer();
       renderGameScreen();
+      if (game.isBot && !game.isOver && game.turn !== game.mySide) scheduleBotMove();
     }
 
     function endGame(winnerSide, title, subtitle, fromRemote = false) {
@@ -2671,7 +3014,7 @@
 
     function handleSquareClick(r, c) {
       if (game.isOver || game.pendingPromotion) return;
-      if (game.isOnline && game.turn !== game.mySide) return;
+      if ((game.isOnline || game.isBot) && game.turn !== game.mySide) return;
       const clickedMove = game.legalMoves.find(m => m.r === r && m.c === c);
       if (clickedMove && game.selected) {
         if (clickedMove.promotion) openPromotionModal(game.selected.r, game.selected.c, clickedMove);
@@ -3106,7 +3449,17 @@
       selectedFriendOwnerId = ownerId;
       selectedInviteSide = 'w';
       const fOnline = isUserOnline(f);
-      document.getElementById('friend-action-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${fOnline ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}"></span><span>${escapeHtml(f.username)}</span><span class="text-[10px] font-medium ${fOnline ? 'text-emerald-400' : 'text-rose-400'}">${fOnline ? 'Çevrimiçi' : 'Çevrimdışı'}</span></span>`;
+      const favWrap = document.getElementById('friend-action-avatar-wrap');
+      if (favWrap) {
+        if (f.avatarUrl) {
+          favWrap.className = 'w-full h-full block';
+          favWrap.innerHTML = `<img src="${f.avatarUrl}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          favWrap.className = 'w-full h-full flex items-center justify-center p-1.5';
+          favWrap.innerHTML = renderPieceSVG('k', '#fbbf24');
+        }
+      }
+      document.getElementById('friend-action-name').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${fOnline ? 'bg-emerald-400 online-dot' : 'bg-rose-500'}"></span><span>${escapeHtml(f.username)}</span><span class="text-[10px] font-medium ${fOnline ? 'text-emerald-400' : 'text-rose-400'}">${fOnline ? t('onlineLabel') : t('offlineLabel')}</span></span>`;
       document.getElementById('friend-action-owner-id').textContent = f.ownerId;
       document.getElementById('friend-action-stats').textContent = `${f.wins || 0}G • ${f.losses || 0}M • ${f.draws || 0}B`;
       const me = getCurrentOnlineUser();
@@ -3365,7 +3718,7 @@
         'close-about-icon': UI_ICONS.close, 'trophy-btn-icon': UI_ICONS.trophy, 'settings-btn-icon': UI_ICONS.settings,
         'swap-icon': UI_ICONS.swap, 'play-icon': UI_ICONS.play, 'online-btn-icon': UI_ICONS.globe,
         'online-back-icon': UI_ICONS.back, 'online-copy-icon': UI_ICONS.copy, 'online-plus-icon': UI_ICONS.plus,
-        'online-logout-icon': UI_ICONS.logout, 'online-settings-icon': UI_ICONS.settings, 'close-delete-account-icon': UI_ICONS.close, 'theme-sun-icon': UI_ICONS.sun, 'theme-moon-icon': UI_ICONS.moon, 'online-avatar-cam-icon': UI_ICONS.camera, 'auth-modal-icon': UI_ICONS.globe, 'close-auth-icon': UI_ICONS.close,
+        'online-logout-icon': UI_ICONS.logout, 'online-settings-icon': UI_ICONS.settings, 'close-delete-account-icon': UI_ICONS.close, 'theme-sun-icon': UI_ICONS.sun, 'theme-moon-icon': UI_ICONS.moon, 'online-avatar-cam-icon': UI_ICONS.camera, 'bot-btn-icon': UI_ICONS.bot, 'bot-modal-icon': UI_ICONS.bot, 'close-bot-icon': UI_ICONS.close, 'auth-modal-icon': UI_ICONS.globe, 'close-auth-icon': UI_ICONS.close,
         'add-friend-modal-icon': UI_ICONS.userPlus, 'close-add-friend-icon': UI_ICONS.close, 'close-friend-action-icon': UI_ICONS.close,
         'settings-modal-icon': UI_ICONS.settings, 'close-settings-icon': UI_ICONS.close, 'mode-rotate-icon': UI_ICONS.rotate,
         'mode-topdown-icon': UI_ICONS.topdown, 'back-icon': UI_ICONS.back, 'ingame-settings-icon': UI_ICONS.settings,
@@ -3939,6 +4292,54 @@
         if (boardGroup) { build3DBoard(); renderGameScreen(); }
       });
 
+
+      // ==================== BOT PRACTICE MODE (DENEME MODU) ====================
+      let selectedBotLevel = 'medium';
+      let selectedBotSide = 'w';
+      const updateBotModalUI = () => {
+        document.querySelectorAll('.bot-level-btn').forEach(btn => {
+          const active = btn.dataset.level === selectedBotLevel;
+          btn.classList.toggle('border-sky-400', active);
+          btn.classList.toggle('bg-sky-500/15', active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('bg-slate-900/60', !active);
+        });
+        document.querySelectorAll('.bot-side-btn').forEach(btn => {
+          const active = btn.dataset.side === selectedBotSide;
+          btn.classList.toggle('border-amber-400', active);
+          btn.classList.toggle('bg-amber-500/15', active);
+          btn.classList.toggle('text-amber-200', active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('bg-slate-900/60', !active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+      };
+      const openBotModal = () => { updateBotModalUI(); document.getElementById('bot-mode-modal').classList.remove('hidden'); };
+      const closeBotModal = () => document.getElementById('bot-mode-modal').classList.add('hidden');
+      document.getElementById('btn-open-bot-mode').addEventListener('click', openBotModal);
+      document.getElementById('btn-close-bot-mode').addEventListener('click', closeBotModal);
+      document.getElementById('btn-cancel-bot-mode').addEventListener('click', closeBotModal);
+      document.querySelectorAll('.bot-level-btn').forEach(btn => btn.addEventListener('click', () => { selectedBotLevel = btn.dataset.level; updateBotModalUI(); }));
+      document.querySelectorAll('.bot-side-btn').forEach(btn => btn.addEventListener('click', () => { selectedBotSide = btn.dataset.side; updateBotModalUI(); }));
+      document.getElementById('btn-start-bot-match').addEventListener('click', () => {
+        closeBotModal();
+        const mySide = selectedBotSide === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : selectedBotSide;
+        const botName = `Bot (${BOT_LEVEL_LABELS[selectedBotLevel] || 'Orta'})`;
+        const playerLabel = 'Sen';
+        game.isOnline = false;
+        game.onlineMatchId = null;
+        game.isBot = true;
+        game.botLevel = selectedBotLevel;
+        game.mySide = mySide;
+        game.p1Name = mySide === 'w' ? playerLabel : botName;
+        game.p2Name = mySide === 'b' ? playerLabel : botName;
+        document.getElementById('lobby-screen').classList.add('hidden');
+        document.getElementById('online-hub-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('hidden');
+        startNewGame(false);
+        showToast(`Deneme Modu başladı • ${BOT_LEVEL_LABELS[selectedBotLevel]}`);
+      });
+
       document.getElementById('btn-start-game').addEventListener('click', () => {
         const n1 = document.getElementById('p1-name-select').value.trim(), n2 = document.getElementById('p2-name-select').value.trim();
         const warn = document.getElementById('name-warning');
@@ -3969,13 +4370,13 @@
           showToast('Aktif online maçtan çıkmak için Pes Et veya Beraberlik teklifini kullanın.');
           return;
         }
-        stopTimer();
+        stopTimer(); clearBotTimer();
         document.getElementById('game-screen').classList.add('hidden');
         if (game.isOnline && getCurrentOnlineUser()) {
-          game.isOnline = false;
+          game.isOnline = false; game.isBot = false;
           openOnlineHub();
         } else {
-          game.isOnline = false;
+          game.isOnline = false; game.isBot = false;
           document.getElementById('lobby-screen').classList.remove('hidden');
           updateLobbyStatsUI();
         }
@@ -3994,7 +4395,11 @@
 
       document.getElementById('btn-undo').addEventListener('click', () => {
         if (game.isOnline || game.history.length === 0 || game.isOver) return;
-        const prev = game.history.pop();
+        clearBotTimer();
+        let prev = game.history.pop();
+        if (game.isBot && game.turn === game.mySide && game.history.length > 0) {
+          prev = game.history.pop();
+        }
         game.board = prev.board; game.turn = prev.turn; game.castling = prev.castling;
         game.enPassant = prev.enPassant; game.halfMoveClock = prev.halfMoveClock;
         game.lastMove = prev.lastMove; game.capturedByW = prev.capturedByW; game.capturedByB = prev.capturedByB;
@@ -4050,11 +4455,137 @@
         }
       });
 
-      // Avatar upload (center-crop resize to 128x128 JPEG for fast Firestore storage)
+      // Language selector listener
+      const langSelect = document.getElementById('language-select');
+      if (langSelect) {
+        langSelect.value = settings.language || 'tr';
+        langSelect.addEventListener('change', (e) => {
+          settings.language = e.target.value;
+          saveSettings();
+          applyLanguage();
+        });
+      }
+      applyLanguage();
+
+      // Avatar viewer lightbox (non-fullscreen, tap anywhere to close)
+      const avatarViewerModal = document.getElementById('avatar-viewer-modal');
+      const openAvatarViewer = (avatarUrl, name) => {
+        if (!avatarViewerModal) return;
+        const content = document.getElementById('avatar-viewer-content');
+        const nameEl = document.getElementById('avatar-viewer-name');
+        if (content) {
+          if (avatarUrl) {
+            content.className = 'w-full h-full block';
+            content.innerHTML = `<img src="${avatarUrl}" alt="" class="w-full h-full object-cover" />`;
+          } else {
+            content.className = 'w-28 h-28 flex items-center justify-center opacity-80';
+            content.innerHTML = renderPieceSVG('k', '#fbbf24');
+          }
+        }
+        if (nameEl) nameEl.textContent = name || '';
+        avatarViewerModal.classList.remove('hidden');
+      };
+      if (avatarViewerModal) {
+        avatarViewerModal.addEventListener('click', () => avatarViewerModal.classList.add('hidden'));
+      }
+      const btnViewMyAvatar = document.getElementById('btn-view-my-avatar');
+      if (btnViewMyAvatar) {
+        btnViewMyAvatar.addEventListener('click', () => {
+          const me = getCurrentOnlineUser();
+          if (me) openAvatarViewer(me.avatarUrl, me.username);
+        });
+      }
+      const friendAvatarBtn = document.getElementById('friend-action-avatar-btn');
+      if (friendAvatarBtn) {
+        friendAvatarBtn.addEventListener('click', () => {
+          if (!selectedFriendOwnerId) return;
+          const f = getUserByOwnerId(selectedFriendOwnerId);
+          if (f) openAvatarViewer(f.avatarUrl, f.username);
+        });
+      }
+
+      // Avatar upload with interactive crop & zoom preview modal
       const btnChangeAvatar = document.getElementById('btn-change-avatar');
       const avatarInput = document.getElementById('online-avatar-input');
+      const cropModal = document.getElementById('avatar-crop-modal');
+      const cropCanvas = document.getElementById('avatar-crop-canvas');
+      const cropZoom = document.getElementById('avatar-crop-zoom');
+      const btnSaveCrop = document.getElementById('btn-save-avatar-crop');
+      const btnCancelCrop = document.getElementById('btn-cancel-avatar-crop');
+      const btnCancelCropX = document.getElementById('btn-cancel-avatar-crop-x');
+
+      let cropState = { img: null, zoom: 1, offsetX: 0, offsetY: 0, dragging: false, lastX: 0, lastY: 0 };
+      const renderCropCanvas = () => {
+        if (!cropCanvas || !cropState.img) return;
+        const ctx = cropCanvas.getContext('2d');
+        const size = cropCanvas.width;
+        const img = cropState.img;
+        const baseScale = Math.max(size / img.width, size / img.height);
+        const scale = baseScale * cropState.zoom;
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const maxOffX = Math.max(0, (drawW - size) / 2);
+        const maxOffY = Math.max(0, (drawH - size) / 2);
+        cropState.offsetX = Math.max(-maxOffX, Math.min(maxOffX, cropState.offsetX));
+        cropState.offsetY = Math.max(-maxOffY, Math.min(maxOffY, cropState.offsetY));
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, (size - drawW) / 2 + cropState.offsetX, (size - drawH) / 2 + cropState.offsetY, drawW, drawH);
+      };
+      const closeCropModal = () => {
+        if (cropModal) cropModal.classList.add('hidden');
+        cropState.img = null;
+        cropState.dragging = false;
+      };
+      if (cropCanvas) {
+        cropCanvas.addEventListener('pointerdown', (e) => {
+          cropState.dragging = true;
+          cropState.lastX = e.clientX;
+          cropState.lastY = e.clientY;
+          cropCanvas.setPointerCapture(e.pointerId);
+        });
+        cropCanvas.addEventListener('pointermove', (e) => {
+          if (!cropState.dragging) return;
+          cropState.offsetX += e.clientX - cropState.lastX;
+          cropState.offsetY += e.clientY - cropState.lastY;
+          cropState.lastX = e.clientX;
+          cropState.lastY = e.clientY;
+          renderCropCanvas();
+        });
+        const stopDrag = () => { cropState.dragging = false; };
+        cropCanvas.addEventListener('pointerup', stopDrag);
+        cropCanvas.addEventListener('pointercancel', stopDrag);
+      }
+      if (cropZoom) {
+        cropZoom.addEventListener('input', () => {
+          cropState.zoom = parseFloat(cropZoom.value) || 1;
+          renderCropCanvas();
+        });
+      }
+      if (btnCancelCrop) btnCancelCrop.addEventListener('click', closeCropModal);
+      if (btnCancelCropX) btnCancelCropX.addEventListener('click', closeCropModal);
+      if (btnSaveCrop) {
+        btnSaveCrop.addEventListener('click', () => {
+          if (!cropState.img || !cropCanvas) return;
+          const out = document.createElement('canvas');
+          out.width = 128; out.height = 128;
+          const octx = out.getContext('2d');
+          octx.drawImage(cropCanvas, 0, 0, cropCanvas.width, cropCanvas.height, 0, 0, 128, 128);
+          const dataUrl = out.toDataURL('image/jpeg', 0.8);
+          const me = getCurrentOnlineUser();
+          if (me && currentOnlineUserKey) {
+            me.avatarUrl = dataUrl;
+            fbSaveUser(currentOnlineUserKey, me);
+            saveOnlineDB('avatar_updated');
+            renderOnlineHub();
+            showToast('Profil fotoğrafınız güncellendi!');
+          }
+          closeCropModal();
+        });
+      }
       if (btnChangeAvatar && avatarInput) {
-        btnChangeAvatar.addEventListener('click', () => avatarInput.click());
+        btnChangeAvatar.addEventListener('click', (ev) => { ev.stopPropagation(); avatarInput.click(); });
         avatarInput.addEventListener('change', (ev) => {
           const file = ev.target.files && ev.target.files[0];
           if (!file) return;
@@ -4062,22 +4593,10 @@
           reader.onload = (e) => {
             const img = new Image();
             img.onload = () => {
-              const canvas = document.createElement('canvas');
-              canvas.width = 128; canvas.height = 128;
-              const ctx = canvas.getContext('2d');
-              const minDim = Math.min(img.width, img.height);
-              const sx = (img.width - minDim) / 2;
-              const sy = (img.height - minDim) / 2;
-              ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 128, 128);
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-              const me = getCurrentOnlineUser();
-              if (me && currentOnlineUserKey) {
-                me.avatarUrl = dataUrl;
-                fbSaveUser(currentOnlineUserKey, me);
-                saveOnlineDB('avatar_updated');
-                renderOnlineHub();
-                showToast('Profil fotoğrafınız güncellendi!');
-              }
+              cropState = { img, zoom: 1, offsetX: 0, offsetY: 0, dragging: false, lastX: 0, lastY: 0 };
+              if (cropZoom) cropZoom.value = '1';
+              if (cropModal) cropModal.classList.remove('hidden');
+              renderCropCanvas();
             };
             img.src = e.target.result;
           };
@@ -4147,13 +4666,14 @@
       if (addFriendInput) addFriendInput.addEventListener('input', renderFriendSuggestions);
 
       document.getElementById('btn-gameover-lobby').addEventListener('click', () => {
+        clearBotTimer();
         document.getElementById('gameover-modal').classList.add('hidden');
         document.getElementById('game-screen').classList.add('hidden');
         if (game.isOnline && getCurrentOnlineUser()) {
-          game.isOnline = false;
+          game.isOnline = false; game.isBot = false;
           openOnlineHub();
         } else {
-          game.isOnline = false;
+          game.isOnline = false; game.isBot = false;
           document.getElementById('lobby-screen').classList.remove('hidden');
           updateLobbyStatsUI();
         }
@@ -4166,5 +4686,44 @@
       });
     });
   </script>
+
+  <!-- ==================== AVATAR CROP / ZOOM MODAL ==================== -->
+  <div id="avatar-crop-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-5 max-w-xs w-full space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 id="avatar-crop-title" class="text-base font-bold text-white">Fotoğrafı Kırp</h3>
+        <button id="btn-cancel-avatar-crop-x" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <div class="relative w-[240px] h-[240px] rounded-full overflow-hidden border-2 border-amber-400/70 bg-slate-950 shadow-inner touch-none select-none cursor-grab active:cursor-grabbing">
+          <canvas id="avatar-crop-canvas" width="240" height="240" class="w-full h-full block"></canvas>
+        </div>
+        <div class="text-[11px] text-slate-400 text-center" id="avatar-crop-hint">Kaydırarak alanı seçin, aşağıdan yakınlaştırın.</div>
+        <div class="w-full flex items-center gap-2.5 px-1">
+          <span class="text-xs text-slate-400 font-semibold">-</span>
+          <input id="avatar-crop-zoom" type="range" min="1" max="3" step="0.02" value="1" class="flex-1 accent-amber-400" />
+          <span class="text-xs text-slate-400 font-semibold">+</span>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-cancel-avatar-crop" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs sm:text-sm text-slate-200 font-medium transition">İptal</button>
+        <button id="btn-save-avatar-crop" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVATAR VIEWER LIGHTBOX (NON-FULLSCREEN) ==================== -->
+  <div id="avatar-viewer-modal" class="hidden fixed inset-0 z-[75] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer">
+    <div class="glass-card rounded-2xl p-4 w-[260px] max-w-[85vw] flex flex-col items-center gap-2.5 shadow-2xl pointer-events-none">
+      <div class="w-56 h-56 max-w-[72vw] max-h-[72vw] rounded-2xl overflow-hidden border border-amber-400/50 bg-slate-900 flex items-center justify-center">
+        <div id="avatar-viewer-content" class="w-full h-full flex items-center justify-center"></div>
+      </div>
+      <div id="avatar-viewer-name" class="text-sm font-bold text-white truncate max-w-full"></div>
+      <div id="avatar-viewer-hint" class="text-[11px] text-slate-400">Kapatmak için ekrana dokunun</div>
+    </div>
+  </div>
+
 </body>
 </html>
