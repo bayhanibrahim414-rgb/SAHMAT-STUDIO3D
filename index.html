@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="app-version" content="2026.12.26.1" />
   <meta id="meta-theme-color" name="theme-color" content="#f4f6fb" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -431,11 +432,27 @@
 </head>
 <body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
 
+  <!-- ==================== APP UPDATE BANNER (PWA / HOME SCREEN) ==================== -->
+  <div id="update-banner" class="hidden fixed top-0 left-0 right-0 z-[120] px-3 py-2 bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 text-slate-950 shadow-2xl">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span class="text-xs sm:text-sm font-bold truncate">Yeni güncelleme hazır!</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-apply-update" type="button" class="px-3.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-300 text-xs font-bold shadow transition active:scale-95">
+          Güncelle
+        </button>
+        <button id="btn-dismiss-update" type="button" class="w-6 h-6 rounded-md bg-slate-950/15 hover:bg-slate-950/25 flex items-center justify-center text-slate-950 font-bold text-sm leading-none" aria-label="Kapat">×</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="app-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-xl bg-slate-900/95 border border-amber-400/40 text-xs sm:text-sm font-medium text-white shadow-2xl toast-anim whitespace-nowrap max-w-[92vw] truncate"></div>
 
   <!-- ==================== TIGHT SINGLE-SCREEN LOBBY ==================== -->
-  <div id="lobby-screen" class="dvh-screen w-screen overflow-hidden flex items-center justify-center p-2.5 sm:p-4">
+  <div id="lobby-screen" class="dvh-screen w-screen overflow-hidden flex items-center justify-center p-2.5 sm:p-4 relative">
     <div class="w-full max-w-2xl flex flex-col gap-2.5 sm:gap-3.5 max-h-full">
 
       <!-- Compact Animated Logo + Title -->
@@ -1472,12 +1489,14 @@
     let handledAcceptedInviteIds = new Set();
     let presenceIntervalId = null;
     let presenceRefreshIntervalId = null;
-    const ONLINE_TIMEOUT_MS = 50000;
+    const ONLINE_TIMEOUT_MS = 90000;
 
     function isUserOnline(u) {
       if (!u || !u.isOnline) return false;
       const last = Number(u.lastSeen || 0);
-      return last > 0 && (Date.now() - last) < ONLINE_TIMEOUT_MS;
+      if (last <= 0) return false;
+      const age = Date.now() - last;
+      return age < ONLINE_TIMEOUT_MS;
     }
 
     function formatLastSeen(u) {
@@ -1507,7 +1526,12 @@
     }
 
     function updateMyPresence(isOnline) {
-      const key = currentOnlineUserKey;
+      let key = currentOnlineUserKey;
+      if (!key && firebaseAuth && firebaseAuth.currentUser) {
+        const uid = firebaseAuth.currentUser.uid;
+        const entry = Object.entries(onlineDB.users || {}).find(([, u]) => u && u.uid === uid);
+        if (entry) { key = entry[0]; currentOnlineUserKey = key; }
+      }
       if (!key) return;
       const now = Date.now();
       if (onlineDB.users[key]) {
@@ -1515,10 +1539,10 @@
         onlineDB.users[key].lastSeen = now;
       }
       if (firebaseDb && firebaseAuth && firebaseAuth.currentUser) {
-        firebaseDb.collection('users').doc(key).update({
+        firebaseDb.collection('users').doc(key).set({
           isOnline: !!isOnline,
           lastSeen: now
-        }).catch(() => {});
+        }, { merge: true }).catch((e) => console.warn('Presence update error:', e && e.message));
       }
     }
 
@@ -1529,7 +1553,7 @@
         if (currentOnlineUserKey && document.visibilityState === 'visible') {
           updateMyPresence(true);
         }
-      }, 20000);
+      }, 15000);
       if (!presenceRefreshIntervalId) {
         presenceRefreshIntervalId = setInterval(() => {
           if (!document.getElementById('online-hub-screen').classList.contains('hidden')) renderOnlineHub();
@@ -1607,8 +1631,21 @@
         firebaseDb.collection('users').onSnapshot((snap) => {
           firebaseReady = true;
           const nextUsers = {};
-          snap.forEach((doc) => { nextUsers[doc.id] = doc.data(); });
+          snap.forEach((doc) => {
+            const d = doc.data();
+            if (d && d.ownerId) nextUsers[doc.id] = d;
+          });
           onlineDB.users = nextUsers;
+          if (firebaseAuth && firebaseAuth.currentUser) {
+            const uid = firebaseAuth.currentUser.uid;
+            if (!currentOnlineUserKey || !nextUsers[currentOnlineUserKey] || nextUsers[currentOnlineUserKey].uid !== uid) {
+              const found = Object.entries(nextUsers).find(([, u]) => u && u.uid === uid);
+              if (found) {
+                currentOnlineUserKey = found[0];
+                try { localStorage.setItem(STORAGE_ONLINE_SESSION_KEY, currentOnlineUserKey); } catch (e) {}
+              }
+            }
+          }
           cacheOnlineDBLocal();
           loadOnlineDB();
           updateLobbyOnlineBadge();
@@ -1759,20 +1796,32 @@
     }
     function fbSaveUserByOwnerId(ownerId) {
       if (!ownerId) return;
-      const entry = Object.entries(onlineDB.users).find(([, u]) => u.ownerId.toUpperCase() === ownerId.toUpperCase());
+      const entry = Object.entries(onlineDB.users).find(([, u]) => u && u.ownerId && u.ownerId.toUpperCase() === ownerId.toUpperCase());
       if (entry) fbSaveUser(entry[0], entry[1]);
     }
     function fbSetFriendRequest(req) {
-      if (!firebaseDb || !req || !req.id) return;
-      firebaseDb.collection('friendRequests').doc(req.id).set(req).catch((e) => console.warn('fbSetFriendRequest:', e && e.message));
+      if (!firebaseDb || !req || !req.id) return Promise.resolve(false);
+      return firebaseDb.collection('friendRequests').doc(req.id).set(req)
+        .then(() => true)
+        .catch((e) => {
+          console.warn('fbSetFriendRequest:', e && e.message);
+          showToast('Arkadaşlık isteği sunucuya iletilemedi: ' + ((e && e.code) || 'hata'));
+          return false;
+        });
     }
     function fbDeleteFriendRequest(id) {
       if (!firebaseDb || !id) return;
       firebaseDb.collection('friendRequests').doc(id).delete().catch((e) => console.warn('fbDeleteFriendRequest:', e && e.message));
     }
     function fbSetGameInvite(inv) {
-      if (!firebaseDb || !inv || !inv.id) return;
-      firebaseDb.collection('gameInvites').doc(inv.id).set({ ...inv, updatedAt: Date.now() }).catch((e) => console.warn('fbSetGameInvite:', e && e.message));
+      if (!firebaseDb || !inv || !inv.id) return Promise.resolve(false);
+      return firebaseDb.collection('gameInvites').doc(inv.id).set({ ...inv, updatedAt: Date.now() })
+        .then(() => true)
+        .catch((e) => {
+          console.warn('fbSetGameInvite:', e && e.message);
+          showToast('Oyun isteği sunucuya iletilemedi: ' + ((e && e.code) || 'hata'));
+          return false;
+        });
     }
     function fbDeleteGameInvite(id) {
       if (!firebaseDb || !id) return;
@@ -1864,7 +1913,7 @@
 
     function getUserByOwnerId(ownerId) {
       if (!ownerId) return null;
-      return Object.values(onlineDB.users).find(u => u.ownerId.toUpperCase() === ownerId.toUpperCase()) || null;
+      return Object.values(onlineDB.users).find(u => u && u.ownerId && u.ownerId.toUpperCase() === ownerId.toUpperCase()) || null;
     }
 
     function findUserByQuery(query) {
@@ -4873,8 +4922,17 @@
           toOwnerId: target.ownerId,
           createdAt: Date.now()
         };
+        if (firebaseDb && (!firebaseAuth || !firebaseAuth.currentUser)) {
+          showFb('Oturum bağlantısı yenileniyor. Lütfen çıkış yapıp tekrar giriş yapın.', false);
+          return;
+        }
         onlineDB.friendRequests.push(newFr);
-        fbSetFriendRequest(newFr);
+        fbSetFriendRequest(newFr).then((ok) => {
+          if (!ok && firebaseDb) {
+            onlineDB.friendRequests = onlineDB.friendRequests.filter(r => r.id !== newFr.id);
+            renderOnlineHub();
+          }
+        });
         saveOnlineDB('fr_sent');
         renderOnlineHub();
         showFb(`${target.username} (${target.ownerId}) adlı oyuncuya arkadaşlık isteği gönderildi.`, true);
@@ -4910,8 +4968,17 @@
           matchId: null,
           createdAt: Date.now()
         };
+        if (firebaseDb && (!firebaseAuth || !firebaseAuth.currentUser)) {
+          showToast('Oturum bağlantısı yenileniyor. Lütfen çıkış yapıp tekrar giriş yapın.');
+          return;
+        }
         onlineDB.gameInvites.push(newGi);
-        fbSetGameInvite(newGi);
+        fbSetGameInvite(newGi).then((ok) => {
+          if (!ok && firebaseDb) {
+            onlineDB.gameInvites = onlineDB.gameInvites.filter(i => i.id !== newGi.id);
+            renderOnlineHub();
+          }
+        });
         saveOnlineDB('invite_sent');
         document.getElementById('friend-action-modal').classList.add('hidden');
         onlineTab = 'requests';
@@ -5900,5 +5967,96 @@
     </div>
   </div>
 
+
+  <script>
+    (function () {
+      const banner = document.getElementById('update-banner');
+      const btnApply = document.getElementById('btn-apply-update');
+      const btnDismiss = document.getElementById('btn-dismiss-update');
+      const isHttp = /^https?:$/i.test(window.location.protocol);
+      let initialFingerprint = null;
+      let updateShown = false;
+
+      function simpleHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16) + '_' + str.length;
+      }
+
+      async function forceHardReload() {
+        try {
+          if ('caches' in window && caches.keys) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(r => r.unregister()));
+          }
+        } catch (e) {}
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('v', String(Date.now()));
+          window.location.replace(url.toString());
+        } catch (e) {
+          window.location.reload();
+        }
+      }
+
+      function showBanner() {
+        if (banner && !updateShown) {
+          updateShown = true;
+          banner.classList.remove('hidden');
+        }
+      }
+
+      async function checkForUpdate(manual) {
+        if (!isHttp) {
+          if (manual) forceHardReload();
+          return;
+        }
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('_chk', String(Date.now()));
+          const res = await fetch(url.toString(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const text = await res.text();
+          const fp = simpleHash(text);
+          if (initialFingerprint === null) {
+            initialFingerprint = fp;
+            if (manual) forceHardReload();
+            return;
+          }
+          if (fp !== initialFingerprint) {
+            showBanner();
+            if (manual && typeof showToast === 'function') showToast('Yeni sürüm bulundu, güncelleniyor...');
+            if (manual) forceHardReload();
+          } else if (manual) {
+            forceHardReload();
+          }
+        } catch (e) {
+          if (manual) forceHardReload();
+        }
+      }
+
+      if (btnApply) btnApply.addEventListener('click', forceHardReload);
+      if (btnDismiss) btnDismiss.addEventListener('click', () => {
+        if (banner) banner.classList.add('hidden');
+      });
+
+      if (isHttp) {
+        setTimeout(() => checkForUpdate(false), 1200);
+        setInterval(() => {
+          if (document.visibilityState === 'visible') checkForUpdate(false);
+        }, 45000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkForUpdate(false);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
